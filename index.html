@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DollarNewsstand</title>
+<style>
+  :root {
+    --bg: #000000;
+    --ink: #FFFFFF;
+    --ink-muted: rgba(255, 255, 255, 0.62);
+    --ink-faint: rgba(255, 255, 255, 0.36);
+    --line: rgba(255, 255, 255, 0.14);
+    --line-strong: rgba(255, 255, 255, 0.30);
+    --font-shell: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-shell);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: var(--font-shell); }
+
+  /* =========================================================
+     LANDING PAGE / EXHIBITION INTRO SCREEN
+     ========================================================= */
+  .landing {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #000000;
+    color: #FFFFFF;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 28px 64px;
+    transition: opacity 0.42s ease, visibility 0.42s ease;
+  }
+  .landing.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .landing-inner {
+    width: 100%;
+    max-width: 900px;
+    margin: auto 0;
+    text-align: center;
+  }
+  .landing-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 24px;
+  }
+  .landing-title {
+    font-size: clamp(38px, 6.4vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    margin-bottom: 28px;
+  }
+  .landing-manifesto {
+    font-size: clamp(19px, 2.5vw, 28px);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.42;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 760px;
+    margin: 0 auto 22px;
+  }
+  .landing-sub {
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: var(--ink-muted);
+    max-width: 660px;
+    margin: 0 auto 38px;
+  }
+  .enter-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .enter-btn {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #FFFFFF;
+    padding: 14px 34px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+  .enter-btn:hover {
+    background: #000000;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+  .enter-hint {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+  }
+
+  /* Literature & Empirical Background */
+  .lit-section {
+    border-top: 1px solid var(--line);
+    padding-top: 34px;
+    text-align: left;
+  }
+  .lit-header {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .lit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+  }
+  .lit-item {
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .lit-cite {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+    margin-bottom: 5px;
+    line-height: 1.35;
+  }
+  .lit-cite a {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.26);
+    transition: border-color 0.15s ease;
+  }
+  .lit-cite a:hover {
+    border-bottom-color: #FFFFFF;
+  }
+  .lit-note {
+    font-size: 12px;
+    line-height: 1.56;
+    color: var(--ink-muted);
+  }
+
+  /* =========================================================
+     MINIMAL TOPBAR (Pure Black + White Helvetica, Zero Clutter)
+     ========================================================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: #000000;
+    border-bottom: 1px solid var(--line);
+    padding: 15px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .brand-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: opacity 0.16s ease;
+  }
+  .brand-btn:hover { opacity: 0.7; }
+
+  /* =========================================================
+     9-NODE US ANNUAL INCOME PERCENTILE AXIS
+     ========================================================= */
+  .axis-section {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 26px 28px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .axis-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .axis-income {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .axis-pct-badge {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: 1px solid #FFFFFF;
+    color: #FFFFFF;
+  }
+  .axis-sub {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .axis-track-wrap {
+    position: relative;
+    padding: 8px 0 4px;
+  }
+  .axis-rail {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 16px;
+    height: 1px;
+    background: var(--line-strong);
+  }
+  .axis-nodes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .node-btn {
+    background: none;
+    border: none;
+    color: var(--ink-faint);
+    cursor: pointer;
+    text-align: center;
+    padding-top: 20px;
+    position: relative;
+    transition: color 0.16s ease;
+  }
+  .node-btn::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #000000;
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
+    transition: all 0.18s ease;
+  }
+  .node-btn:hover { color: rgba(255, 255, 255, 0.85); }
+  .node-btn:hover::before { border-color: #FFFFFF; }
+  .node-btn.active { color: #FFFFFF; }
+  .node-btn.active::before {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    transform: translateX(-50%) scale(1.42);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18);
+  }
+  .node-pct {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+  .node-inc {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.82;
+  }
+
+  /* =========================================================
+     STAGE CANVAS (Material Desk Layout)
+     ========================================================= */
+  .stage {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 30px 28px 110px;
+  }
+  .desk-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+  .slot-wrap {
+    transition: transform 0.22s ease;
+  }
+  .slot-wrap:hover {
+    transform: translateY(-2px);
+  }
+  .slot-wrap[data-carrier="phone"]      { grid-column: span 3; }
+  .slot-wrap[data-carrier="tv"]         { grid-column: span 4; }
+  .slot-wrap[data-carrier="desktop"]    { grid-column: span 6; }
+  .slot-wrap[data-carrier="tablet"]     { grid-column: span 4; }
+  .slot-wrap[data-carrier="broadsheet"] { grid-column: span 6; }
+  .slot-wrap[data-carrier="magazine"]   { grid-column: span 4; }
+  .slot-wrap[data-carrier="journal"]    { grid-column: span 4; }
+  .slot-wrap[data-carrier="dossier"]    { grid-column: span 4; }
+  .slot-wrap[data-carrier="audio"]      { grid-column: span 12; }
+  .slot-wrap[data-carrier="audio"] .bezel-audio { min-height: 190px; max-height: 280px; }
+
+  /* ---- Artifact Internals (Scheme B: Visual Front Page + Full Real Feed) ---- */
+  .artifact-viewport {
+    position: relative;
+    width: 100%;
+    background: #141414;
+    overflow: hidden;
+    display: block;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  }
+  .artifact-viewport img.capture-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .artifact-viewport:hover img.capture-img {
+    transform: scale(1.02);
+  }
+
+  .masthead-fallback {
+    width: 100%;
+    height: 100%;
+    padding: 16px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead-fallback .mf-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.26;
+  }
+  .masthead-fallback > * { position: relative; z-index: 1; }
+  .mf-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.78;
+    padding-bottom: 8px;
+    border-bottom: 1px solid currentColor;
+  }
+  .mf-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin: 10px 0 6px;
+  }
+  .mf-lead {
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 500;
+    opacity: 0.92;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .feed-stream {
+    background: #FFFFFF;
+    color: #111111;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+  }
+  .feed-stream.dark-stream {
+    background: #111214;
+    color: #F2F2F2;
+  }
+  .feed-stream.ft-stream {
+    background: #FFF1E5;
+    color: #33302E;
+  }
+  .feed-stream.paper-stream {
+    background: #FAF8F3;
+    color: #171614;
+  }
+  .feed-stream::-webkit-scrollbar { width: 5px; }
+  .feed-stream::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.32); }
+
+  .feed-stream-bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: inherit;
+    padding: 8px 13px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .feed-stream-bar a {
+    opacity: 0.6;
+    transition: opacity 0.15s;
+  }
+  .feed-stream-bar a:hover { opacity: 1; }
+
+  .feed-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: start;
+    padding: 10px 13px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+    transition: background 0.14s ease;
+  }
+  .feed-row:hover { background: rgba(128, 128, 128, 0.09); }
+  .feed-row:last-child { border-bottom: none; }
+  .feed-row-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.32;
+    margin-bottom: 3px;
+  }
+  .feed-row-excerpt {
+    font-size: 11.5px;
+    line-height: 1.38;
+    opacity: 0.68;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .feed-row-meta {
+    margin-top: 4px;
+    font-size: 10px;
+    opacity: 0.5;
+    letter-spacing: 0.04em;
+  }
+  .feed-thumb {
+    width: 60px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 2px;
+    background: rgba(128, 128, 128, 0.14);
+    flex-shrink: 0;
+  }
+
+  /* ---- Carrier Bezels ---- */
+  .carrier-meta-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+
+  /* 1. Smartphone */
+  .bezel-phone {
+    background: #1A1A1D;
+    border: 2px solid #35353A;
+    border-radius: 30px;
+    padding: 10px 9px 12px;
+    display: flex;
+    flex-direction: column;
+    height: 540px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+  }
+  .phone-top-bar {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 7px;
+  }
+  .phone-island {
+    width: 66px;
+    height: 14px;
+    background: #000000;
+    border-radius: 999px;
+  }
+  .phone-inner {
+    flex: 1;
+    min-height: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+  }
+  .bezel-phone .artifact-viewport { height: 225px; flex-shrink: 0; }
+  .phone-home-pill {
+    width: 78px;
+    height: 3.5px;
+    background: rgba(255, 255, 255, 0.32);
+    border-radius: 999px;
+    margin: 8px auto 0;
+  }
+
+  /* 2. 16:9 Television */
+  .bezel-tv {
+    background: #111215;
+    border: 3px solid #2A2C32;
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    height: 490px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+  }
+  .bezel-tv .artifact-viewport { height: 220px; flex-shrink: 0; }
+  .tv-chin {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 4px 1px;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+  }
+  .tv-led {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #E11D48;
+    box-shadow: 0 0 8px #E11D48;
+  }
+
+  /* 3. Desktop Browser */
+  .bezel-desktop {
+    background: #18181A;
+    border: 1px solid #3A3A3E;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 510px;
+  }
+  .browser-chrome {
+    background: #232326;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #323236;
+  }
+  .browser-dots { display: flex; gap: 5px; }
+  .browser-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .browser-url {
+    flex: 1;
+    background: #121214;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 10.5px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bezel-desktop .artifact-viewport { height: 215px; flex-shrink: 0; }
+
+  /* 4. Tablet */
+  .bezel-tablet {
+    background: #19191C;
+    border: 2px solid #343439;
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    height: 510px;
+  }
+  .tablet-inner {
+    flex: 1;
+    min-height: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .bezel-tablet .artifact-viewport { height: 215px; flex-shrink: 0; }
+
+  /* 5. Broadsheet Newsprint */
+  .bezel-broadsheet {
+    background: #FAF8F3;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    height: 540px;
+    position: relative;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+  .bezel-broadsheet.ft-paper { background: #FFF1E5; }
+  .broadsheet-fold {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.08);
+    pointer-events: none;
+    z-index: 4;
+  }
+  .bezel-broadsheet .artifact-viewport { height: 230px; flex-shrink: 0; border: 1px solid rgba(0, 0, 0, 0.12); }
+
+  /* 6. Magazine, Journal & Dossier */
+  .bezel-magazine {
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-left: 5px solid #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+    overflow: hidden;
+  }
+  .bezel-magazine .artifact-viewport { height: 230px; flex-shrink: 0; }
+
+  .bezel-journal {
+    background: #FBF9F4;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-top: 4px solid #161614;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+  }
+  .bezel-journal .artifact-viewport { height: 205px; flex-shrink: 0; }
+
+  .bezel-dossier {
+    background: #F6F5F1;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+  }
+  .bezel-dossier .artifact-viewport { height: 215px; flex-shrink: 0; }
+
+  /* 7. Braun-Inspired Audio Deck */
+  .bezel-audio {
+    background: #121214;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 200px;
+  }
+  .audio-deck-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .speaker-grille {
+    width: 58px;
+    height: 22px;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.45) 1.2px, transparent 1.2px);
+    background-size: 6px 6px;
+  }
+  .audio-show-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+  .audio-ep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .audio-ep-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    background: #080809;
+    transition: border-color 0.16s ease;
+  }
+  .audio-ep-row:hover { border-color: #FFFFFF; }
+  .audio-ep-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #FFFFFF;
+  }
+  .audio-ep-date {
+    font-size: 10px;
+    color: var(--ink-faint);
+    margin-top: 3px;
+  }
+  .audio-play-btn {
+    background: #FFFFFF;
+    color: #000000;
+    border: none;
+    padding: 6px 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .audio-play-btn:hover { opacity: 0.82; }
+
+  /* ---- Floating Mini Audio Player ---- */
+  .mini-player {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    background: #000000;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    padding: 10px 18px;
+    border-radius: 999px;
+    display: none;
+    align-items: center;
+    gap: 14px;
+    max-width: 92vw;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85);
+  }
+  .mini-player.open { display: flex; }
+  .mini-title {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+  }
+  .mini-player audio { height: 28px; max-width: 250px; filter: invert(1); }
+  .mini-close {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0.72;
+  }
+  .mini-close:hover { opacity: 1; }
+
+  @media (max-width: 1100px) {
+    .slot-wrap[data-carrier="phone"],
+    .slot-wrap[data-carrier="tv"],
+    .slot-wrap[data-carrier="tablet"],
+    .slot-wrap[data-carrier="magazine"],
+    .slot-wrap[data-carrier="journal"],
+    .slot-wrap[data-carrier="dossier"] { grid-column: span 6 !important; }
+    .slot-wrap[data-carrier="audio"] { grid-column: span 12 !important; }
+  }
+  @media (max-width: 720px) {
+    .landing { padding: 40px 20px 56px; }
+    .lit-grid { grid-template-columns: 1fr; }
+    .topbar, .axis-section, .stage { padding-left: 16px; padding-right: 16px; }
+    .axis-nodes { grid-template-columns: repeat(9, minmax(54px, 1fr)); overflow-x: auto; padding-bottom: 8px; }
+    .axis-rail { display: none; }
+    .slot-wrap { grid-column: span 12 !important; }
+    .axis-income { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Exhibition / Game Intro Landing Screen -->
+<section class="landing" id="landing" aria-label="Introduction">
+  <div class="landing-inner">
+    <div class="landing-eyebrow">A Media Sociology Experiment · United States</div>
+    <h1 class="landing-title">DollarNewsstand</h1>
+    <p class="landing-manifesto">
+      You do not choose the news alone. Your income bracket builds the room you read it in.
+    </p>
+    <p class="landing-sub">
+      Inspired by Gapminder’s <em>Dollar Street</em>, DollarNewsstand arranges today’s live American media environment along nine household income percentiles—from $18k to $650k+. Step across the axis to observe how paywalls, ad density, hardware carriers, and editorial pacing quietly sort citizens into parallel realities.
+    </p>
+
+    <div class="enter-wrap">
+      <button class="enter-btn" id="enterBtn">Enter at US Median ($81k) →</button>
+      <span class="enter-hint">Press Enter to begin · Use ← → keys to cross brackets</span>
+    </div>
+
+    <div class="lit-section">
+      <div class="lit-header">Empirical Background &amp; Reading List</div>
+      <div class="lit-grid">
+        <div class="lit-item">
+          <div class="lit-cite">
+            Tichenor, P. J., Donohue, G. A., &amp; Olien, C. N. (1970) ·
+            <a href="https://doi.org/10.1086/267786" target="_blank" rel="noopener">The Knowledge Gap Hypothesis</a>
+          </div>
+          <p class="lit-note"><em>Public Opinion Quarterly</em>, 34(2). Foundational finding that as mass media infuses information into society, higher-SES segments acquire public-affairs knowledge faster—widening structural gaps rather than closing them.</p>
+        </div>
+
+        <div class="lit-item">
+          <div class="lit-cite">
+            Pierre Bourdieu (1979 / 1984) ·
+            <em>Distinction: A Social Critique of the Judgement of Taste</em>
+          </div>
+          <p class="lit-note">Harvard University Press. Demonstrates how newspaper choice, cultural criticism, and aesthetic distance operate as markers of cultural capital that reproduce social hierarchy.</p>
+        </div>
+
+        <div class="lit-item">
+          <div class="lit-cite">
+            Elizabeth Currid-Halkett (2017) ·
+            <em>The Sum of Small Things: A Theory of the Aspirational Class</em>
+          </div>
+          <p class="lit-note">Princeton University Press. Tracks the rise of “inconspicuous consumption,” where top-decile households signal class less through luxury logos than through curated print subscriptions, slow journalism, and cultural literacy.</p>
+        </div>
+
+        <div class="lit-item">
+          <div class="lit-cite">
+            Pew Research Center ·
+            <a href="https://www.pewresearch.org/journalism/fact-sheet/news-platform-fact-sheet/" target="_blank" rel="noopener">News Platform Fact Sheet &amp; Digital Divide</a>
+          </div>
+          <p class="lit-note">Longitudinal US survey evidence documenting how smartphone-only internet reliance peaks in lower-income households while paid digital journalism concentrates sharply in upper-income, graduate-educated brackets.</p>
+        </div>
+
+        <div class="lit-item">
+          <div class="lit-cite">
+            Reuters Institute, University of Oxford ·
+            <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report" target="_blank" rel="noopener">Digital News Report (United States)</a>
+          </div>
+          <p class="lit-note">Annual empirical analysis of the “paywall divide,” showing how subscription walls increasingly separate high-income news subscribers from ad-supported portals, television, and algorithmic feeds.</p>
+        </div>
+
+        <div class="lit-item">
+          <div class="lit-cite">
+            U.S. Census Bureau (CPS ASEC) &amp;
+            <a href="https://www.gapminder.org/dollar-street" target="_blank" rel="noopener">Gapminder Dollar Street</a>
+          </div>
+          <p class="lit-note">Nine income percentiles (P10–P99) sampled from official US household income distribution tables, paired with Nielsen &amp; Edison Research (<em>Infinite Dial</em>) audio/broadcast benchmarks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Minimal Darkroom Topbar -->
+<header class="topbar">
+  <button class="brand-btn" id="brandBtn" title="Return to introduction">DollarNewsstand</button>
+</header>
+
+<!-- 9-Node US Annual Income Percentile Axis -->
+<section class="axis-section">
+  <div class="axis-header">
+    <div class="axis-income" id="axisIncome">$81k</div>
+    <span class="axis-pct-badge" id="axisPct">P50</span>
+    <span class="axis-sub" id="axisSub">US MEDIAN</span>
+  </div>
+  <div class="axis-track-wrap">
+    <div class="axis-rail"></div>
+    <div class="axis-nodes" id="axisNodes"></div>
+  </div>
+</section>
+
+<!-- Material Desk Stage -->
+<main class="stage" id="stage"></main>
+
+<!-- Floating Mini Audio Player -->
+<div class="mini-player" id="miniPlayer">
+  <span class="mini-title" id="miniTitle"></span>
+  <audio id="miniAudio" controls></audio>
+  <button class="mini-close" id="closeMiniBtn" aria-label="Close player">×</button>
+</div>
+
+<script>
+(() => {
+  let manifest = null;
+  let currentTierIdx = 4; // Default P50 US Median
+  let landingOpen = true;
+
+  const el = {
+    landing: document.getElementById("landing"),
+    enterBtn: document.getElementById("enterBtn"),
+    brandBtn: document.getElementById("brandBtn"),
+    axisIncome: document.getElementById("axisIncome"),
+    axisPct: document.getElementById("axisPct"),
+    axisSub: document.getElementById("axisSub"),
+    axisNodes: document.getElementById("axisNodes"),
+    stage: document.getElementById("stage"),
+    miniPlayer: document.getElementById("miniPlayer"),
+    miniTitle: document.getElementById("miniTitle"),
+    miniAudio: document.getElementById("miniAudio"),
+  };
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatDate(raw) {
+    if (!raw) return "";
+    const d = new Date(raw);
+    if (isNaN(d.getTime())) return String(raw).slice(0, 22);
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function enterExhibition() {
+    landingOpen = false;
+    el.landing.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  function openLanding() {
+    landingOpen = true;
+    el.landing.classList.remove("hidden");
+    el.landing.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+
+  async function boot() {
+    document.body.style.overflow = "hidden";
+    const cacheBuster = Math.floor(Date.now() / (10 * 60 * 1000));
+    try {
+      const res = await fetch(`./data/manifest.json?v=${cacheBuster}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      manifest = await res.json();
+    } catch (err) {
+      el.stage.innerHTML = `<div style="padding:60px 0;color:rgba(255,255,255,0.65);font-size:14px;">Unable to load <code>./data/manifest.json</code>. Serve via GitHub Pages or a local HTTP server (<code>python -m http.server</code>).</div>`;
+      return;
+    }
+
+    const hashKey = (window.location.hash || "").replace("#", "").toLowerCase();
+    const hashIdx = manifest.tiers.findIndex((t) => t.key === hashKey);
+    const defaultIdx = manifest.tiers.findIndex((t) => t.default);
+    currentTierIdx = hashIdx >= 0 ? hashIdx : (defaultIdx >= 0 ? defaultIdx : 4);
+
+    if (hashIdx >= 0) {
+      const targetTier = manifest.tiers[currentTierIdx];
+      el.enterBtn.textContent = `Enter at ${targetTier.label} (${targetTier.income}) →`;
+    }
+
+    renderAxis();
+    renderStage();
+  }
+
+  function selectTier(idx) {
+    if (!manifest) return;
+    currentTierIdx = Math.max(0, Math.min(manifest.tiers.length - 1, idx));
+    const tier = manifest.tiers[currentTierIdx];
+    history.replaceState(null, "", `#${tier.key}`);
+    renderAxis();
+    renderStage();
+  }
+
+  function renderAxis() {
+    const tier = manifest.tiers[currentTierIdx];
+    el.axisIncome.textContent = tier.income;
+    el.axisPct.textContent = tier.label;
+    el.axisSub.textContent = tier.sub;
+
+    el.axisNodes.innerHTML = manifest.tiers.map((t, i) => `
+      <button class="node-btn ${i === currentTierIdx ? "active" : ""}" data-idx="${i}">
+        <span class="node-pct">${esc(t.label)}</span>
+        <span class="node-inc">${esc(t.income)}</span>
+      </button>
+    `).join("");
+
+    el.axisNodes.querySelectorAll(".node-btn").forEach((btn) => {
+      btn.addEventListener("click", () => selectTier(Number(btn.dataset.idx)));
+    });
+  }
+
+  function buildVisualViewport(src) {
+    const lead = (src.items && src.items[0]) || {};
+    const captureUrl = src.capture;
+    const bg = src.masthead_bg || "#151515";
+    const fg = src.masthead_fg || "#FFFFFF";
+    const host = (() => { try { return new URL(src.homepage).hostname.replace(/^www\./, ""); } catch { return src.name; } })();
+
+    const fallbackBlock = `
+      <div class="masthead-fallback" style="background:${esc(bg)};color:${esc(fg)};${captureUrl ? "display:none;" : ""}">
+        ${lead.image ? `<img class="mf-bg-img" src="${esc(lead.image)}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}
+        <div class="mf-top">
+          <span>${esc(host)}</span>
+          <span>↗</span>
+        </div>
+        <div>
+          <div class="mf-name">${esc(src.name)}</div>
+          <div class="mf-lead">${esc(lead.title || "")}</div>
+        </div>
+      </div>
+    `;
+
+    if (captureUrl) {
+      return `
+        <a class="artifact-viewport" href="${esc(src.homepage)}" target="_blank" rel="noopener" title="${esc(src.name)}">
+          <img class="capture-img" src="${esc(captureUrl)}" alt="${esc(src.name)}" loading="lazy"
+               onerror="this.style.display='none';const fb=this.parentElement.querySelector('.masthead-fallback');if(fb)fb.style.display='flex';" />
+          ${fallbackBlock}
+        </a>
+      `;
+    }
+    return `
+      <a class="artifact-viewport" href="${esc(src.homepage)}" target="_blank" rel="noopener" title="${esc(src.name)}">
+        ${fallbackBlock}
+      </a>
+    `;
+  }
+
+  function buildFeedStream(src, carrier) {
+    const items = src.items || [];
+    let streamClass = "";
+    if (src.id === "ft") streamClass = "ft-stream";
+    else if (carrier === "broadsheet" || carrier === "journal" || carrier === "dossier") streamClass = "paper-stream";
+    else if (carrier === "tv" || src.id === "verge" || src.id === "wired") streamClass = "dark-stream";
+
+    return `
+      <div class="feed-stream ${streamClass}">
+        <div class="feed-stream-bar">
+          <span>${esc(src.name)}</span>
+          <a href="${esc(src.homepage)}" target="_blank" rel="noopener" aria-label="Open ${esc(src.name)}">↗</a>
+        </div>
+        ${items.map((it) => `
+          <a class="feed-row" href="${esc(it.link || src.homepage)}" target="_blank" rel="noopener">
+            <div>
+              <div class="feed-row-title">${esc(it.title)}</div>
+              ${it.excerpt ? `<div class="feed-row-excerpt">${esc(it.excerpt)}</div>` : ""}
+              <div class="feed-row-meta">${esc(formatDate(it.published))}</div>
+            </div>
+            ${it.image ? `<img class="feed-thumb" src="${esc(it.image)}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}
+          </a>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  const CARRIER_NAMES = {
+    phone: "Smartphone",
+    tv: "Television",
+    desktop: "Desktop",
+    tablet: "Tablet",
+    broadsheet: "Broadsheet",
+    magazine: "Magazine",
+    journal: "Review",
+    dossier: "Print Dossier",
+    audio: "Audio",
+  };
+
+  function renderCarrierCard(slot) {
+    const src = manifest.sources[slot.source_id];
+    if (!src) return "";
+    const carrier = slot.carrier;
+    const carrierLabel = CARRIER_NAMES[carrier] || carrier;
+
+    if (carrier === "audio") {
+      const eps = (src.items || []).slice(0, 6);
+      return `
+        <div class="slot-wrap" data-carrier="audio">
+          <div class="carrier-meta-label">${esc(carrierLabel)} · ${esc(src.name)}</div>
+          <div class="bezel-audio">
+            <div class="audio-deck-top">
+              <div class="audio-show-name">${esc(src.name)}</div>
+              <div class="speaker-grille" aria-hidden="true"></div>
+            </div>
+            <div class="audio-ep-list">
+              ${eps.map((ep) => `
+                <div class="audio-ep-row">
+                  <div style="min-width:0;">
+                    <a class="audio-ep-title" href="${esc(ep.link || src.homepage)}" target="_blank" rel="noopener">${esc(ep.title)}</a>
+                    <div class="audio-ep-date">${esc(formatDate(ep.published))}</div>
+                  </div>
+                  ${ep.audio
+                    ? `<button class="audio-play-btn" data-audio-url="${esc(ep.audio)}" data-audio-title="${esc(src.name + ': ' + ep.title)}">▶ Play</button>`
+                    : `<a class="audio-play-btn" href="${esc(ep.link || src.homepage)}" target="_blank" rel="noopener">↗</a>`
+                  }
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const viewportHtml = buildVisualViewport(src);
+    const streamHtml = buildFeedStream(src, carrier);
+    const hostname = (() => { try { return new URL(src.homepage).hostname; } catch { return src.name; } })();
+
+    let innerBezel = "";
+    if (carrier === "phone") {
+      innerBezel = `
+        <div class="bezel-phone">
+          <div class="phone-top-bar"><div class="phone-island"></div></div>
+          <div class="phone-inner">${viewportHtml}${streamHtml}</div>
+          <div class="phone-home-pill"></div>
+        </div>
+      `;
+    } else if (carrier === "tv") {
+      innerBezel = `
+        <div class="bezel-tv">
+          ${viewportHtml}${streamHtml}
+          <div class="tv-chin">
+            <span>${esc(src.name)}</span>
+            <span class="tv-led" title="Broadcast"></span>
+          </div>
+        </div>
+      `;
+    } else if (carrier === "desktop") {
+      innerBezel = `
+        <div class="bezel-desktop">
+          <div class="browser-chrome">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">${esc(hostname)}</div>
+          </div>
+          ${viewportHtml}${streamHtml}
+        </div>
+      `;
+    } else if (carrier === "tablet") {
+      innerBezel = `
+        <div class="bezel-tablet">
+          <div class="tablet-inner">${viewportHtml}${streamHtml}</div>
+        </div>
+      `;
+    } else if (carrier === "broadsheet") {
+      innerBezel = `
+        <div class="bezel-broadsheet ${src.id === "ft" ? "ft-paper" : ""}">
+          <div class="broadsheet-fold"></div>
+          ${viewportHtml}${streamHtml}
+        </div>
+      `;
+    } else if (carrier === "magazine") {
+      innerBezel = `
+        <div class="bezel-magazine" style="border-left-color:${esc(src.accent || "#FFFFFF")}">
+          ${viewportHtml}${streamHtml}
+        </div>
+      `;
+    } else if (carrier === "journal") {
+      innerBezel = `
+        <div class="bezel-journal">
+          ${viewportHtml}${streamHtml}
+        </div>
+      `;
+    } else {
+      innerBezel = `
+        <div class="bezel-dossier">
+          ${viewportHtml}${streamHtml}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="slot-wrap" data-carrier="${esc(carrier)}">
+        <div class="carrier-meta-label">${esc(carrierLabel)} · ${esc(src.name)}</div>
+        ${innerBezel}
+      </div>
+    `;
+  }
+
+  function renderStage() {
+    const tier = manifest.tiers[currentTierIdx];
+    el.stage.innerHTML = `<div class="desk-grid">${tier.slots.map(renderCarrierCard).join("")}</div>`;
+
+    el.stage.querySelectorAll("[data-audio-url]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        el.miniTitle.textContent = btn.dataset.audioTitle;
+        el.miniAudio.src = btn.dataset.audioUrl;
+        el.miniPlayer.classList.add("open");
+        el.miniAudio.play().catch(() => {});
+      });
+    });
+  }
+
+  // ---- Events ----
+  el.enterBtn.addEventListener("click", enterExhibition);
+  el.brandBtn.addEventListener("click", openLanding);
+
+  document.getElementById("closeMiniBtn").addEventListener("click", () => {
+    el.miniAudio.pause();
+    el.miniPlayer.classList.remove("open");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (landingOpen) {
+      if (e.key === "Enter" || e.key === "Escape") {
+        e.preventDefault();
+        enterExhibition();
+      }
+      return;
+    }
+    if (e.key === "ArrowLeft") selectTier(currentTierIdx - 1);
+    if (e.key === "ArrowRight") selectTier(currentTierIdx + 1);
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

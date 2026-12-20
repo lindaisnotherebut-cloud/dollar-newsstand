@@ -1,0 +1,773 @@
+{
+  "meta": {
+    "project": "DollarNewsstand",
+    "version": "2.0",
+    "income_benchmark": "U.S. Census Bureau CPS ASEC Household Income Distribution (9-Percentile Sampling)",
+    "methodology_sources": [
+      "U.S. Census Bureau — Income in the United States (CPS ASEC / HINC-06)",
+      "Pew Research Center — News Platform Fact Sheet & Media Polarization by Income/Education",
+      "Nielsen — Total Audience Report (Linear TV vs. Mobile vs. Digital Time by Income)",
+      "Edison Research — The Infinite Dial (Audio & Podcast Penetration by Household Income)",
+      "Reuters Institute — Digital News Report (US Paywall & Subscription Stratification)"
+    ]
+  },
+  "sources": {
+    "yahoo": {
+      "id": "yahoo",
+      "name": "Yahoo News",
+      "homepage": "https://news.yahoo.com/",
+      "rss": "https://news.yahoo.com/rss/topstories",
+      "viewport": "mobile",
+      "accent": "#6001D2",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#1D1D1F",
+      "type": "article"
+    },
+    "ap": {
+      "id": "ap",
+      "name": "AP News",
+      "homepage": "https://apnews.com/",
+      "rss": "https://rsshub.app/apnews/topics/apf-topnews",
+      "fallback_rss": "https://feeds.npr.org/1001/rss.xml",
+      "viewport": "desktop",
+      "accent": "#FF322E",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#111111",
+      "type": "article"
+    },
+    "buzzfeed": {
+      "id": "buzzfeed",
+      "name": "BuzzFeed",
+      "homepage": "https://www.buzzfeed.com/",
+      "rss": "https://www.buzzfeed.com/index.xml",
+      "viewport": "mobile",
+      "accent": "#EE3322",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#EE3322",
+      "type": "article"
+    },
+    "nypost": {
+      "id": "nypost",
+      "name": "New York Post",
+      "homepage": "https://nypost.com/",
+      "rss": "https://nypost.com/feed/",
+      "viewport": "mobile",
+      "accent": "#CC0000",
+      "masthead_bg": "#CC0000",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "abc": {
+      "id": "abc",
+      "name": "ABC News",
+      "homepage": "https://abcnews.go.com/",
+      "rss": "https://abcnews.go.com/abcnews/topstories",
+      "viewport": "desktop",
+      "accent": "#0055A5",
+      "masthead_bg": "#11161F",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "cbs": {
+      "id": "cbs",
+      "name": "CBS News",
+      "homepage": "https://www.cbsnews.com/",
+      "rss": "https://www.cbsnews.com/latest/rss/main",
+      "viewport": "desktop",
+      "accent": "#0A3A7A",
+      "masthead_bg": "#0F1722",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "nbc": {
+      "id": "nbc",
+      "name": "NBC News",
+      "homepage": "https://www.nbcnews.com/",
+      "rss": "https://feeds.nbcnews.com/nbcnews/public/news",
+      "viewport": "desktop",
+      "accent": "#1F449C",
+      "masthead_bg": "#101828",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "usatoday": {
+      "id": "usatoday",
+      "name": "USA Today",
+      "homepage": "https://www.usatoday.com/",
+      "rss": "https://rssfeeds.usatoday.com/usatoday-NewsTopStories",
+      "viewport": "mobile",
+      "accent": "#009BFF",
+      "masthead_bg": "#009BFF",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "fox": {
+      "id": "fox",
+      "name": "Fox News",
+      "homepage": "https://www.foxnews.com/",
+      "rss": "https://moxie.foxnews.com/google-publisher/latest.xml",
+      "viewport": "desktop",
+      "accent": "#003366",
+      "masthead_bg": "#003366",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "cnn": {
+      "id": "cnn",
+      "name": "CNN",
+      "homepage": "https://www.cnn.com/",
+      "rss": "http://rss.cnn.com/rss/cnn_topstories.rss",
+      "viewport": "desktop",
+      "accent": "#CC0000",
+      "masthead_bg": "#CC0000",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "huffpost": {
+      "id": "huffpost",
+      "name": "HuffPost",
+      "homepage": "https://www.huffpost.com/",
+      "rss": "https://www.huffpost.com/section/front-page/feed",
+      "viewport": "mobile",
+      "accent": "#0DBE98",
+      "masthead_bg": "#0F1715",
+      "masthead_fg": "#0DBE98",
+      "type": "article"
+    },
+    "cnbc": {
+      "id": "cnbc",
+      "name": "CNBC",
+      "homepage": "https://www.cnbc.com/",
+      "rss": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+      "viewport": "desktop",
+      "accent": "#005594",
+      "masthead_bg": "#082442",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "npr": {
+      "id": "npr",
+      "name": "NPR",
+      "homepage": "https://www.npr.org/",
+      "rss": "https://feeds.npr.org/1001/rss.xml",
+      "viewport": "desktop",
+      "accent": "#D62021",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#111111",
+      "type": "article"
+    },
+    "vox": {
+      "id": "vox",
+      "name": "Vox",
+      "homepage": "https://www.vox.com/",
+      "rss": "https://www.vox.com/rss/index.xml",
+      "viewport": "tablet",
+      "accent": "#FFF200",
+      "masthead_bg": "#FFF200",
+      "masthead_fg": "#111111",
+      "type": "article"
+    },
+    "wapo": {
+      "id": "wapo",
+      "name": "The Washington Post",
+      "homepage": "https://www.washingtonpost.com/",
+      "rss": "https://feeds.washingtonpost.com/rss/national",
+      "viewport": "desktop",
+      "accent": "#111111",
+      "masthead_bg": "#F9F8F4",
+      "masthead_fg": "#111111",
+      "type": "article"
+    },
+    "axios": {
+      "id": "axios",
+      "name": "Axios",
+      "homepage": "https://www.axios.com/",
+      "rss": "https://api.axios.com/feed/",
+      "viewport": "tablet",
+      "accent": "#3366FF",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#111111",
+      "type": "article"
+    },
+    "verge": {
+      "id": "verge",
+      "name": "The Verge",
+      "homepage": "https://www.theverge.com/",
+      "rss": "https://www.theverge.com/rss/index.xml",
+      "viewport": "tablet",
+      "accent": "#E5127D",
+      "masthead_bg": "#131315",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "wired": {
+      "id": "wired",
+      "name": "WIRED",
+      "homepage": "https://www.wired.com/",
+      "rss": "https://www.wired.com/feed/rss",
+      "viewport": "tablet",
+      "accent": "#000000",
+      "masthead_bg": "#121212",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "nyt": {
+      "id": "nyt",
+      "name": "The New York Times",
+      "homepage": "https://www.nytimes.com/",
+      "rss": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+      "viewport": "desktop",
+      "accent": "#111111",
+      "masthead_bg": "#FAF9F5",
+      "masthead_fg": "#121212",
+      "type": "article"
+    },
+    "wsj": {
+      "id": "wsj",
+      "name": "The Wall Street Journal",
+      "homepage": "https://www.wsj.com/",
+      "rss": "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
+      "viewport": "desktop",
+      "accent": "#0274B6",
+      "masthead_bg": "#FBFBF9",
+      "masthead_fg": "#111111",
+      "type": "article"
+    },
+    "bloomberg": {
+      "id": "bloomberg",
+      "name": "Bloomberg",
+      "homepage": "https://www.bloomberg.com/",
+      "rss": "https://feeds.bloomberg.com/markets/news.rss",
+      "viewport": "tablet",
+      "accent": "#111111",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#111111",
+      "type": "article"
+    },
+    "stratechery": {
+      "id": "stratechery",
+      "name": "Stratechery",
+      "homepage": "https://stratechery.com/",
+      "rss": "https://stratechery.com/feed/",
+      "viewport": "tablet",
+      "accent": "#1A5D1A",
+      "masthead_bg": "#FCFCFA",
+      "masthead_fg": "#1A1A1A",
+      "type": "article"
+    },
+    "atlantic": {
+      "id": "atlantic",
+      "name": "The Atlantic",
+      "homepage": "https://www.theatlantic.com/",
+      "rss": "https://www.theatlantic.com/feed/all/",
+      "viewport": "tablet",
+      "accent": "#9E1B24",
+      "masthead_bg": "#8C1A22",
+      "masthead_fg": "#FAF6F0",
+      "type": "article"
+    },
+    "ft": {
+      "id": "ft",
+      "name": "Financial Times",
+      "homepage": "https://www.ft.com/",
+      "rss": "https://www.ft.com/rss/home",
+      "viewport": "desktop",
+      "accent": "#990F3D",
+      "masthead_bg": "#FFF1E5",
+      "masthead_fg": "#33302E",
+      "type": "article"
+    },
+    "newyorker": {
+      "id": "newyorker",
+      "name": "The New Yorker",
+      "homepage": "https://www.newyorker.com/",
+      "rss": "https://www.newyorker.com/feed/everything",
+      "viewport": "tablet",
+      "accent": "#1C2630",
+      "masthead_bg": "#1A222B",
+      "masthead_fg": "#F5F1E8",
+      "type": "article"
+    },
+    "larb": {
+      "id": "larb",
+      "name": "Los Angeles Review of Books",
+      "homepage": "https://lareviewofbooks.org/",
+      "rss": "https://lareviewofbooks.org/feed/",
+      "viewport": "tablet",
+      "accent": "#111111",
+      "masthead_bg": "#F7F5EF",
+      "masthead_fg": "#151515",
+      "type": "article"
+    },
+    "economist": {
+      "id": "economist",
+      "name": "The Economist",
+      "homepage": "https://www.economist.com/",
+      "rss": "https://www.economist.com/finance-and-economics/rss.xml",
+      "viewport": "desktop",
+      "accent": "#E3120B",
+      "masthead_bg": "#E3120B",
+      "masthead_fg": "#FFFFFF",
+      "type": "article"
+    },
+    "foreignaffairs": {
+      "id": "foreignaffairs",
+      "name": "Foreign Affairs",
+      "homepage": "https://www.foreignaffairs.com/",
+      "rss": "https://www.foreignaffairs.com/rss.xml",
+      "viewport": "desktop",
+      "accent": "#991B1E",
+      "masthead_bg": "#FAF8F3",
+      "masthead_fg": "#1B1B19",
+      "type": "article"
+    },
+    "lrb": {
+      "id": "lrb",
+      "name": "London Review of Books",
+      "homepage": "https://www.lrb.co.uk/",
+      "rss": "https://www.lrb.co.uk/feeds/rss",
+      "viewport": "tablet",
+      "accent": "#111111",
+      "masthead_bg": "#FBF9F4",
+      "masthead_fg": "#161614",
+      "type": "article"
+    },
+    "artnet": {
+      "id": "artnet",
+      "name": "Artnet News",
+      "homepage": "https://news.artnet.com/",
+      "rss": "https://news.artnet.com/feed",
+      "viewport": "desktop",
+      "accent": "#111111",
+      "masthead_bg": "#F6F5F1",
+      "masthead_fg": "#111111",
+      "type": "article"
+    },
+    "aud_npr_now": {
+      "id": "aud_npr_now",
+      "name": "NPR News Now",
+      "homepage": "https://www.npr.org/podcasts/500005/npr-news-now",
+      "rss": "https://feeds.npr.org/500005/podcast.xml",
+      "type": "podcast",
+      "accent": "#D62021"
+    },
+    "aud_cbs_roundup": {
+      "id": "aud_cbs_roundup",
+      "name": "CBS News World News Roundup",
+      "homepage": "https://www.cbsnews.com/podcasts/",
+      "rss": "https://feeds.megaphone.fm/CBS9066596387",
+      "type": "podcast",
+      "accent": "#0A3A7A"
+    },
+    "aud_nbc_nightly": {
+      "id": "aud_nbc_nightly",
+      "name": "NBC Nightly News (Audio)",
+      "homepage": "https://www.nbcnews.com/nightly-news",
+      "rss": "https://podcastfeeds.nbcnews.com/HL4TzgYC",
+      "type": "podcast",
+      "accent": "#1F449C"
+    },
+    "aud_upfirst": {
+      "id": "aud_upfirst",
+      "name": "Up First (NPR)",
+      "homepage": "https://www.npr.org/podcasts/510318/up-first",
+      "rss": "https://feeds.npr.org/510318/podcast.xml",
+      "type": "podcast",
+      "accent": "#1D4ED8"
+    },
+    "aud_thedaily": {
+      "id": "aud_thedaily",
+      "name": "The Daily (NYT)",
+      "homepage": "https://www.nytimes.com/column/the-daily",
+      "rss": "https://feeds.simplecast.com/54nAGcIl",
+      "type": "podcast",
+      "accent": "#111111"
+    },
+    "aud_planetmoney": {
+      "id": "aud_planetmoney",
+      "name": "Planet Money (NPR)",
+      "homepage": "https://www.npr.org/sections/money/",
+      "rss": "https://feeds.npr.org/510289/podcast.xml",
+      "type": "podcast",
+      "accent": "#1F5C4A"
+    },
+    "aud_oddlots": {
+      "id": "aud_oddlots",
+      "name": "Odd Lots (Bloomberg)",
+      "homepage": "https://www.bloomberg.com/oddlots",
+      "rss": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss",
+      "type": "podcast",
+      "accent": "#111111"
+    },
+    "aud_ezraklein": {
+      "id": "aud_ezraklein",
+      "name": "The Ezra Klein Show",
+      "homepage": "https://www.nytimes.com/column/ezra-klein-podcast",
+      "rss": "https://feeds.simplecast.com/82FI35Px",
+      "type": "podcast",
+      "accent": "#1E293B"
+    },
+    "aud_ft_briefing": {
+      "id": "aud_ft_briefing",
+      "name": "FT News Briefing",
+      "homepage": "https://www.ft.com/newsbriefing",
+      "rss": "https://rss.acast.com/ftnewsbriefing",
+      "type": "podcast",
+      "accent": "#990F3D"
+    }
+  },
+  "tiers": [
+    {
+      "key": "p10",
+      "label": "P10",
+      "income": "$18k",
+      "sub": "Bottom Decile",
+      "profile": "Smartphone-only access peaks here (Pew). Zero paywall tolerance; ad-supported mobile aggregators, tabloid alerts, free over-the-air evening broadcast, and public hourly radio.",
+      "slots": [
+        {
+          "source_id": "yahoo",
+          "carrier": "phone",
+          "tag": "MOBILE AGGREGATOR"
+        },
+        {
+          "source_id": "ap",
+          "carrier": "phone",
+          "tag": "FREE WIRE"
+        },
+        {
+          "source_id": "buzzfeed",
+          "carrier": "phone",
+          "tag": "AD-SUPPORTED FEED"
+        },
+        {
+          "source_id": "nypost",
+          "carrier": "phone",
+          "tag": "TABLOID PUSH"
+        },
+        {
+          "source_id": "abc",
+          "carrier": "tv",
+          "tag": "FREE OTA BROADCAST"
+        },
+        {
+          "source_id": "aud_npr_now",
+          "carrier": "audio",
+          "tag": "HOURLY RADIO"
+        }
+      ]
+    },
+    {
+      "key": "p20",
+      "label": "P20",
+      "income": "$31k",
+      "sub": "Working Tier",
+      "profile": "Service, retail, and fixed-income households. The big three free broadcast networks (ABC, CBS, NBC) remain primary evening anchors alongside free mobile portals.",
+      "slots": [
+        {
+          "source_id": "cbs",
+          "carrier": "tv",
+          "tag": "EVENING NETWORK"
+        },
+        {
+          "source_id": "nbc",
+          "carrier": "tv",
+          "tag": "NIGHTLY BROADCAST"
+        },
+        {
+          "source_id": "abc",
+          "carrier": "tv",
+          "tag": "OTA TELEVISION"
+        },
+        {
+          "source_id": "yahoo",
+          "carrier": "phone",
+          "tag": "PORTAL STREAM"
+        },
+        {
+          "source_id": "usatoday",
+          "carrier": "phone",
+          "tag": "NATIONAL FREE"
+        },
+        {
+          "source_id": "aud_cbs_roundup",
+          "carrier": "audio",
+          "tag": "BROADCAST RADIO"
+        }
+      ]
+    },
+    {
+      "key": "p30",
+      "label": "P30",
+      "income": "$46k",
+      "sub": "Lower-Middle",
+      "profile": "Skilled trade, clerical, and early-career earners. Cable television news (Fox, CNN) rivals over-the-air networks; digital intake favors zero-paywall national portals.",
+      "slots": [
+        {
+          "source_id": "fox",
+          "carrier": "tv",
+          "tag": "CABLE PRIME"
+        },
+        {
+          "source_id": "cnn",
+          "carrier": "tv",
+          "tag": "CABLE BREAKING"
+        },
+        {
+          "source_id": "nbc",
+          "carrier": "tv",
+          "tag": "NETWORK DESK"
+        },
+        {
+          "source_id": "usatoday",
+          "carrier": "phone",
+          "tag": "MOBILE DAILY"
+        },
+        {
+          "source_id": "huffpost",
+          "carrier": "phone",
+          "tag": "DIGITAL NATIVE"
+        },
+        {
+          "source_id": "aud_nbc_nightly",
+          "carrier": "audio",
+          "tag": "EVENING AUDIO"
+        }
+      ]
+    },
+    {
+      "key": "p40",
+      "label": "P40",
+      "income": "$62k",
+      "sub": "Near Median",
+      "profile": "Approaching the US household midpoint. Household finance (mortgages, 401k) rises in salience; desktop browsing, NPR public media, and morning commute podcasts enter the mix.",
+      "slots": [
+        {
+          "source_id": "fox",
+          "carrier": "tv",
+          "tag": "CABLE OPINION"
+        },
+        {
+          "source_id": "cnn",
+          "carrier": "tv",
+          "tag": "CABLE PORTAL"
+        },
+        {
+          "source_id": "ap",
+          "carrier": "desktop",
+          "tag": "DESKTOP WIRE"
+        },
+        {
+          "source_id": "cnbc",
+          "carrier": "desktop",
+          "tag": "PERSONAL FINANCE"
+        },
+        {
+          "source_id": "npr",
+          "carrier": "phone",
+          "tag": "PUBLIC MEDIA"
+        },
+        {
+          "source_id": "aud_upfirst",
+          "carrier": "audio",
+          "tag": "MORNING COMMUTE"
+        }
+      ]
+    },
+    {
+      "key": "p50",
+      "label": "P50",
+      "income": "$81k",
+      "sub": "US MEDIAN",
+      "default": true,
+      "profile": "Statistical midpoint of US households. Living-room broadcast and desktop digital reading split daily attention; paywall adoption remains ~20%, anchored by free public media, explanatory journalism, and top narrative podcasts.",
+      "slots": [
+        {
+          "source_id": "npr",
+          "carrier": "desktop",
+          "tag": "PUBLIC BROADCASTING"
+        },
+        {
+          "source_id": "ap",
+          "carrier": "desktop",
+          "tag": "CONSENSUS WIRE"
+        },
+        {
+          "source_id": "cbs",
+          "carrier": "tv",
+          "tag": "LIVING ROOM TV"
+        },
+        {
+          "source_id": "cnbc",
+          "carrier": "tv",
+          "tag": "MARKETS & WORK"
+        },
+        {
+          "source_id": "vox",
+          "carrier": "tablet",
+          "tag": "EXPLANATORY NEWS"
+        },
+        {
+          "source_id": "aud_thedaily",
+          "carrier": "audio",
+          "tag": "DAILY NARRATIVE"
+        }
+      ]
+    },
+    {
+      "key": "p65",
+      "label": "P65",
+      "income": "$115k",
+      "sub": "Upper-Middle",
+      "profile": "College-educated salaried households. Linear television drops sharply in favor of morning smart-brevity briefings, consumer tech, first single-title digital newspaper subscriptions, and economics audio.",
+      "slots": [
+        {
+          "source_id": "wapo",
+          "carrier": "broadsheet",
+          "tag": "NATIONAL DAILY"
+        },
+        {
+          "source_id": "axios",
+          "carrier": "tablet",
+          "tag": "SMART BREVITY"
+        },
+        {
+          "source_id": "verge",
+          "carrier": "tablet",
+          "tag": "TECH & CULTURE"
+        },
+        {
+          "source_id": "cnbc",
+          "carrier": "tablet",
+          "tag": "EQUITY & MACRO"
+        },
+        {
+          "source_id": "wired",
+          "carrier": "magazine",
+          "tag": "MONTHLY FEATURE"
+        },
+        {
+          "source_id": "aud_planetmoney",
+          "carrier": "audio",
+          "tag": "ECONOMICS AUDIO"
+        }
+      ]
+    },
+    {
+      "key": "p80",
+      "label": "P80",
+      "income": "$165k",
+      "sub": "Top Quintile",
+      "profile": "Tech, finance, law, medicine, and management. Paid subscription firewalls normalize; daily diets pair legacy national broadsheets with independent practitioner newsletters and long-form market podcasts.",
+      "slots": [
+        {
+          "source_id": "nyt",
+          "carrier": "broadsheet",
+          "tag": "BROADSHEET"
+        },
+        {
+          "source_id": "wsj",
+          "carrier": "broadsheet",
+          "tag": "MARKETS DAILY"
+        },
+        {
+          "source_id": "bloomberg",
+          "carrier": "tablet",
+          "tag": "TERMINAL BRIEF"
+        },
+        {
+          "source_id": "stratechery",
+          "carrier": "tablet",
+          "tag": "PAID NEWSLETTER"
+        },
+        {
+          "source_id": "atlantic",
+          "carrier": "magazine",
+          "tag": "IDEA MONTHLY"
+        },
+        {
+          "source_id": "aud_oddlots",
+          "carrier": "audio",
+          "tag": "MACRO DEEP DIVE"
+        }
+      ]
+    },
+    {
+      "key": "p90",
+      "label": "P90",
+      "income": "$235k",
+      "sub": "Aspirational Top 10%",
+      "profile": "Peak graduate-degree & cultural-capital tier (Currid-Halkett's Aspirational Class). Deliberate slow media: transatlantic broadsheets, literary weeklies, academic book reviews, and hour-long intellectual interviews.",
+      "slots": [
+        {
+          "source_id": "nyt",
+          "carrier": "broadsheet",
+          "tag": "CULTURE & DAILY"
+        },
+        {
+          "source_id": "ft",
+          "carrier": "broadsheet",
+          "tag": "SALMON BROADSHEET"
+        },
+        {
+          "source_id": "newyorker",
+          "carrier": "magazine",
+          "tag": "LITERARY WEEKLY"
+        },
+        {
+          "source_id": "atlantic",
+          "carrier": "magazine",
+          "tag": "LONG-FORM ESSAY"
+        },
+        {
+          "source_id": "larb",
+          "carrier": "journal",
+          "tag": "BOOK REVIEW"
+        },
+        {
+          "source_id": "aud_ezraklein",
+          "carrier": "audio",
+          "tag": "LONG INTERVIEW"
+        }
+      ]
+    },
+    {
+      "key": "p99",
+      "label": "P99",
+      "income": "$650k+",
+      "sub": "Top 1% Institutional",
+      "profile": "Partners, founders, and capital allocators. Detached from breaking push alerts; information shifts to global macro weeklies, geopolitical quarterlies, European literary criticism, and global art-market intelligence.",
+      "slots": [
+        {
+          "source_id": "ft",
+          "carrier": "broadsheet",
+          "tag": "GLOBAL CAPITAL"
+        },
+        {
+          "source_id": "economist",
+          "carrier": "dossier",
+          "tag": "MACRO WEEKLY"
+        },
+        {
+          "source_id": "foreignaffairs",
+          "carrier": "dossier",
+          "tag": "GEOPOLITICAL QUARTERLY"
+        },
+        {
+          "source_id": "lrb",
+          "carrier": "journal",
+          "tag": "CRITICAL REVIEW"
+        },
+        {
+          "source_id": "artnet",
+          "carrier": "dossier",
+          "tag": "ART MARKET"
+        },
+        {
+          "source_id": "aud_ft_briefing",
+          "carrier": "audio",
+          "tag": "LONDON BRIEFING"
+        }
+      ]
+    }
+  ]
+}

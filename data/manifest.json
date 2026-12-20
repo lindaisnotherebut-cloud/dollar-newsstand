@@ -1,0 +1,1881 @@
+{
+  "updated_at": "INITIAL SEED — RUN GITHUB ACTIONS",
+  "meta": {
+    "project": "DollarNewsstand",
+    "version": "2.0",
+    "income_benchmark": "U.S. Census Bureau CPS ASEC Household Income Distribution (9-Percentile Sampling)",
+    "methodology_sources": [
+      "U.S. Census Bureau — Income in the United States (CPS ASEC / HINC-06)",
+      "Pew Research Center — News Platform Fact Sheet & Media Polarization by Income/Education",
+      "Nielsen — Total Audience Report (Linear TV vs. Mobile vs. Digital Time by Income)",
+      "Edison Research — The Infinite Dial (Audio & Podcast Penetration by Household Income)",
+      "Reuters Institute — Digital News Report (US Paywall & Subscription Stratification)"
+    ]
+  },
+  "tiers": [
+    {
+      "key": "p10",
+      "label": "P10",
+      "income": "$18k",
+      "sub": "Bottom Decile",
+      "profile": "Smartphone-only access peaks here (Pew). Zero paywall tolerance; ad-supported mobile aggregators, tabloid alerts, free over-the-air evening broadcast, and public hourly radio.",
+      "slots": [
+        {
+          "source_id": "yahoo",
+          "carrier": "phone",
+          "tag": "MOBILE AGGREGATOR"
+        },
+        {
+          "source_id": "ap",
+          "carrier": "phone",
+          "tag": "FREE WIRE"
+        },
+        {
+          "source_id": "buzzfeed",
+          "carrier": "phone",
+          "tag": "AD-SUPPORTED FEED"
+        },
+        {
+          "source_id": "nypost",
+          "carrier": "phone",
+          "tag": "TABLOID PUSH"
+        },
+        {
+          "source_id": "abc",
+          "carrier": "tv",
+          "tag": "FREE OTA BROADCAST"
+        },
+        {
+          "source_id": "aud_npr_now",
+          "carrier": "audio",
+          "tag": "HOURLY RADIO"
+        }
+      ]
+    },
+    {
+      "key": "p20",
+      "label": "P20",
+      "income": "$31k",
+      "sub": "Working Tier",
+      "profile": "Service, retail, and fixed-income households. The big three free broadcast networks (ABC, CBS, NBC) remain primary evening anchors alongside free mobile portals.",
+      "slots": [
+        {
+          "source_id": "cbs",
+          "carrier": "tv",
+          "tag": "EVENING NETWORK"
+        },
+        {
+          "source_id": "nbc",
+          "carrier": "tv",
+          "tag": "NIGHTLY BROADCAST"
+        },
+        {
+          "source_id": "abc",
+          "carrier": "tv",
+          "tag": "OTA TELEVISION"
+        },
+        {
+          "source_id": "yahoo",
+          "carrier": "phone",
+          "tag": "PORTAL STREAM"
+        },
+        {
+          "source_id": "usatoday",
+          "carrier": "phone",
+          "tag": "NATIONAL FREE"
+        },
+        {
+          "source_id": "aud_cbs_roundup",
+          "carrier": "audio",
+          "tag": "BROADCAST RADIO"
+        }
+      ]
+    },
+    {
+      "key": "p30",
+      "label": "P30",
+      "income": "$46k",
+      "sub": "Lower-Middle",
+      "profile": "Skilled trade, clerical, and early-career earners. Cable television news (Fox, CNN) rivals over-the-air networks; digital intake favors zero-paywall national portals.",
+      "slots": [
+        {
+          "source_id": "fox",
+          "carrier": "tv",
+          "tag": "CABLE PRIME"
+        },
+        {
+          "source_id": "cnn",
+          "carrier": "tv",
+          "tag": "CABLE BREAKING"
+        },
+        {
+          "source_id": "nbc",
+          "carrier": "tv",
+          "tag": "NETWORK DESK"
+        },
+        {
+          "source_id": "usatoday",
+          "carrier": "phone",
+          "tag": "MOBILE DAILY"
+        },
+        {
+          "source_id": "huffpost",
+          "carrier": "phone",
+          "tag": "DIGITAL NATIVE"
+        },
+        {
+          "source_id": "aud_nbc_nightly",
+          "carrier": "audio",
+          "tag": "EVENING AUDIO"
+        }
+      ]
+    },
+    {
+      "key": "p40",
+      "label": "P40",
+      "income": "$62k",
+      "sub": "Near Median",
+      "profile": "Approaching the US household midpoint. Household finance (mortgages, 401k) rises in salience; desktop browsing, NPR public media, and morning commute podcasts enter the mix.",
+      "slots": [
+        {
+          "source_id": "fox",
+          "carrier": "tv",
+          "tag": "CABLE OPINION"
+        },
+        {
+          "source_id": "cnn",
+          "carrier": "tv",
+          "tag": "CABLE PORTAL"
+        },
+        {
+          "source_id": "ap",
+          "carrier": "desktop",
+          "tag": "DESKTOP WIRE"
+        },
+        {
+          "source_id": "cnbc",
+          "carrier": "desktop",
+          "tag": "PERSONAL FINANCE"
+        },
+        {
+          "source_id": "npr",
+          "carrier": "phone",
+          "tag": "PUBLIC MEDIA"
+        },
+        {
+          "source_id": "aud_upfirst",
+          "carrier": "audio",
+          "tag": "MORNING COMMUTE"
+        }
+      ]
+    },
+    {
+      "key": "p50",
+      "label": "P50",
+      "income": "$81k",
+      "sub": "US MEDIAN",
+      "default": true,
+      "profile": "Statistical midpoint of US households. Living-room broadcast and desktop digital reading split daily attention; paywall adoption remains ~20%, anchored by free public media, explanatory journalism, and top narrative podcasts.",
+      "slots": [
+        {
+          "source_id": "npr",
+          "carrier": "desktop",
+          "tag": "PUBLIC BROADCASTING"
+        },
+        {
+          "source_id": "ap",
+          "carrier": "desktop",
+          "tag": "CONSENSUS WIRE"
+        },
+        {
+          "source_id": "cbs",
+          "carrier": "tv",
+          "tag": "LIVING ROOM TV"
+        },
+        {
+          "source_id": "cnbc",
+          "carrier": "tv",
+          "tag": "MARKETS & WORK"
+        },
+        {
+          "source_id": "vox",
+          "carrier": "tablet",
+          "tag": "EXPLANATORY NEWS"
+        },
+        {
+          "source_id": "aud_thedaily",
+          "carrier": "audio",
+          "tag": "DAILY NARRATIVE"
+        }
+      ]
+    },
+    {
+      "key": "p65",
+      "label": "P65",
+      "income": "$115k",
+      "sub": "Upper-Middle",
+      "profile": "College-educated salaried households. Linear television drops sharply in favor of morning smart-brevity briefings, consumer tech, first single-title digital newspaper subscriptions, and economics audio.",
+      "slots": [
+        {
+          "source_id": "wapo",
+          "carrier": "broadsheet",
+          "tag": "NATIONAL DAILY"
+        },
+        {
+          "source_id": "axios",
+          "carrier": "tablet",
+          "tag": "SMART BREVITY"
+        },
+        {
+          "source_id": "verge",
+          "carrier": "tablet",
+          "tag": "TECH & CULTURE"
+        },
+        {
+          "source_id": "cnbc",
+          "carrier": "tablet",
+          "tag": "EQUITY & MACRO"
+        },
+        {
+          "source_id": "wired",
+          "carrier": "magazine",
+          "tag": "MONTHLY FEATURE"
+        },
+        {
+          "source_id": "aud_planetmoney",
+          "carrier": "audio",
+          "tag": "ECONOMICS AUDIO"
+        }
+      ]
+    },
+    {
+      "key": "p80",
+      "label": "P80",
+      "income": "$165k",
+      "sub": "Top Quintile",
+      "profile": "Tech, finance, law, medicine, and management. Paid subscription firewalls normalize; daily diets pair legacy national broadsheets with independent practitioner newsletters and long-form market podcasts.",
+      "slots": [
+        {
+          "source_id": "nyt",
+          "carrier": "broadsheet",
+          "tag": "BROADSHEET"
+        },
+        {
+          "source_id": "wsj",
+          "carrier": "broadsheet",
+          "tag": "MARKETS DAILY"
+        },
+        {
+          "source_id": "bloomberg",
+          "carrier": "tablet",
+          "tag": "TERMINAL BRIEF"
+        },
+        {
+          "source_id": "stratechery",
+          "carrier": "tablet",
+          "tag": "PAID NEWSLETTER"
+        },
+        {
+          "source_id": "atlantic",
+          "carrier": "magazine",
+          "tag": "IDEA MONTHLY"
+        },
+        {
+          "source_id": "aud_oddlots",
+          "carrier": "audio",
+          "tag": "MACRO DEEP DIVE"
+        }
+      ]
+    },
+    {
+      "key": "p90",
+      "label": "P90",
+      "income": "$235k",
+      "sub": "Aspirational Top 10%",
+      "profile": "Peak graduate-degree & cultural-capital tier (Currid-Halkett's Aspirational Class). Deliberate slow media: transatlantic broadsheets, literary weeklies, academic book reviews, and hour-long intellectual interviews.",
+      "slots": [
+        {
+          "source_id": "nyt",
+          "carrier": "broadsheet",
+          "tag": "CULTURE & DAILY"
+        },
+        {
+          "source_id": "ft",
+          "carrier": "broadsheet",
+          "tag": "SALMON BROADSHEET"
+        },
+        {
+          "source_id": "newyorker",
+          "carrier": "magazine",
+          "tag": "LITERARY WEEKLY"
+        },
+        {
+          "source_id": "atlantic",
+          "carrier": "magazine",
+          "tag": "LONG-FORM ESSAY"
+        },
+        {
+          "source_id": "larb",
+          "carrier": "journal",
+          "tag": "BOOK REVIEW"
+        },
+        {
+          "source_id": "aud_ezraklein",
+          "carrier": "audio",
+          "tag": "LONG INTERVIEW"
+        }
+      ]
+    },
+    {
+      "key": "p99",
+      "label": "P99",
+      "income": "$650k+",
+      "sub": "Top 1% Institutional",
+      "profile": "Partners, founders, and capital allocators. Detached from breaking push alerts; information shifts to global macro weeklies, geopolitical quarterlies, European literary criticism, and global art-market intelligence.",
+      "slots": [
+        {
+          "source_id": "ft",
+          "carrier": "broadsheet",
+          "tag": "GLOBAL CAPITAL"
+        },
+        {
+          "source_id": "economist",
+          "carrier": "dossier",
+          "tag": "MACRO WEEKLY"
+        },
+        {
+          "source_id": "foreignaffairs",
+          "carrier": "dossier",
+          "tag": "GEOPOLITICAL QUARTERLY"
+        },
+        {
+          "source_id": "lrb",
+          "carrier": "journal",
+          "tag": "CRITICAL REVIEW"
+        },
+        {
+          "source_id": "artnet",
+          "carrier": "dossier",
+          "tag": "ART MARKET"
+        },
+        {
+          "source_id": "aud_ft_briefing",
+          "carrier": "audio",
+          "tag": "LONDON BRIEFING"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "yahoo": {
+      "id": "yahoo",
+      "name": "Yahoo News",
+      "homepage": "https://news.yahoo.com/",
+      "rss": "https://news.yahoo.com/rss/topstories",
+      "viewport": "mobile",
+      "accent": "#6001D2",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#1D1D1F",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "yahoo_seed_1",
+          "title": "Grocery Prices Ease Slightly in December, But Household Budgets Stay Tight",
+          "link": "https://news.yahoo.com/",
+          "author": "Yahoo News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Shoppers across major metro areas continue switching to store brands as utility and rent costs stay elevated.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "yahoo_seed_2",
+          "title": "Millions of Borrowers Check Eligibility for Updated Federal Utility & Transit Credits",
+          "link": "https://news.yahoo.com/",
+          "author": "Yahoo News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "State agencies released new mobile enrollment portals ahead of the winter billing cycle.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "yahoo_seed_3",
+          "title": "How Overtime and Shift Scheduling Rules Are Changing Across 14 States in 2027",
+          "link": "https://news.yahoo.com/",
+          "author": "Yahoo News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Retail and logistics workers face new notice requirements for last-minute schedule changes.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "ap": {
+      "id": "ap",
+      "name": "AP News",
+      "homepage": "https://apnews.com/",
+      "rss": "https://rsshub.app/apnews/topics/apf-topnews",
+      "fallback_rss": "https://feeds.npr.org/1001/rss.xml",
+      "viewport": "desktop",
+      "accent": "#FF322E",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#111111",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "ap_seed_1",
+          "title": "Federal Reserve Signals Deliberate Pace Ahead of Early 2027 Policy Meetings",
+          "link": "https://apnews.com/",
+          "author": "AP News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Central bankers cite resilient hiring alongside uneven progress in housing and services inflation.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "ap_seed_2",
+          "title": "Bipartisan Infrastructure Projects Begin Next Wave of Highway and Bridge Repairs",
+          "link": "https://apnews.com/",
+          "author": "AP News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "State transportation departments outline construction schedules affecting spring commutes.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "ap_seed_3",
+          "title": "Severe Winter Weather System Tracks Across Midwest and Northeast Corridors",
+          "link": "https://apnews.com/",
+          "author": "AP News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Forecasters warn of freezing rain and airport delays heading into the holiday travel peak.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "buzzfeed": {
+      "id": "buzzfeed",
+      "name": "BuzzFeed",
+      "homepage": "https://www.buzzfeed.com/",
+      "rss": "https://www.buzzfeed.com/index.xml",
+      "viewport": "mobile",
+      "accent": "#EE3322",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#EE3322",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "buzzfeed_seed_1",
+          "title": "19 Budget Grocery Swaps People Swear Cut Their Weekly Bill in Half",
+          "link": "https://www.buzzfeed.com/",
+          "author": "BuzzFeed",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Readers shared the pantry staples and meal-prep tricks actually keeping monthly food costs down.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "buzzfeed_seed_2",
+          "title": "Everyone Is Talking About This Viral Airport Boarding Hack—Here's What Gate Agents Think",
+          "link": "https://www.buzzfeed.com/",
+          "author": "BuzzFeed",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Holiday flyers debate whether early check-in tricks are worth the stress.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "buzzfeed_seed_3",
+          "title": "27 Cozy Living Room Upgrades Under $35 That Look Way More Expensive",
+          "link": "https://www.buzzfeed.com/",
+          "author": "BuzzFeed",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Small renter-friendly lighting and textile tweaks dominating short-form feeds this week.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "nypost": {
+      "id": "nypost",
+      "name": "New York Post",
+      "homepage": "https://nypost.com/",
+      "rss": "https://nypost.com/feed/",
+      "viewport": "mobile",
+      "accent": "#CC0000",
+      "masthead_bg": "#CC0000",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "nypost_seed_1",
+          "title": "Commuters Brace for Fare Adjustments and Peak-Hour Crowds Across Metro Transit",
+          "link": "https://nypost.com/",
+          "author": "New York Post",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Riders sound off as regional rail agencies weigh overnight service cuts against higher passes.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "nypost_seed_2",
+          "title": "Inside the Holiday Travel Surge: Busiest Days to Fly and Drive This Week",
+          "link": "https://nypost.com/",
+          "author": "New York Post",
+          "published": "Run Action for Live Feed",
+          "excerpt": "AAA projects record highway volume as gas prices hover near multi-year winter lows.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "nypost_seed_3",
+          "title": "City Hall Faces Pushback Over New Residential Parking and Delivery Zone Rules",
+          "link": "https://nypost.com/",
+          "author": "New York Post",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Small business owners warn loading-zone fines are hitting neighborhood storefronts.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "abc": {
+      "id": "abc",
+      "name": "ABC News",
+      "homepage": "https://abcnews.go.com/",
+      "rss": "https://abcnews.go.com/abcnews/topstories",
+      "viewport": "desktop",
+      "accent": "#0055A5",
+      "masthead_bg": "#11161F",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "abc_seed_1",
+          "title": "World News Tonight: Winter Storm Forecast and Holiday Travel Operations Coast to Coast",
+          "link": "https://abcnews.go.com/",
+          "author": "ABC News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Airlines add standby crews as major hubs prepare for peak passenger volume.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "abc_seed_2",
+          "title": "Health Desk: What Doctors Recommend as Seasonal Flu and RSV Cases Climb",
+          "link": "https://abcnews.go.com/",
+          "author": "ABC News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Clinic wait times rise across Sun Belt and Midwest counties ahead of family gatherings.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "abc_seed_3",
+          "title": "Consumer Watch: Why Auto Repair and Insurance Costs Are Outpacing Headline Inflation",
+          "link": "https://abcnews.go.com/",
+          "author": "ABC News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Industry analysts point to sensor-heavy bumpers and longer parts backlogs.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "cbs": {
+      "id": "cbs",
+      "name": "CBS News",
+      "homepage": "https://www.cbsnews.com/",
+      "rss": "https://www.cbsnews.com/latest/rss/main",
+      "viewport": "desktop",
+      "accent": "#0A3A7A",
+      "masthead_bg": "#0F1722",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "cbs_seed_1",
+          "title": "CBS Evening News: Mortgage Rates Hover Near Mid-6% as Spring Buyers Plan Ahead",
+          "link": "https://www.cbsnews.com/",
+          "author": "CBS News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Real estate economists weigh whether easing inventory will unlock stalled suburban markets.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "cbs_seed_2",
+          "title": "Inside the Push to Modernize America's Aging Electric Grid Before Next Summer",
+          "link": "https://www.cbsnews.com/",
+          "author": "CBS News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Utilities face rising peak loads from extreme weather and regional industrial expansion.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "cbs_seed_3",
+          "title": "60 Minutes Preview: How Local Hospitals Are Using AI Triage in Emergency Rooms",
+          "link": "https://www.cbsnews.com/",
+          "author": "CBS News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Doctors test automated intake tools while debating patient privacy and oversight.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "nbc": {
+      "id": "nbc",
+      "name": "NBC News",
+      "homepage": "https://www.nbcnews.com/",
+      "rss": "https://feeds.nbcnews.com/nbcnews/public/news",
+      "viewport": "desktop",
+      "accent": "#1F449C",
+      "masthead_bg": "#101828",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "nbc_seed_1",
+          "title": "Nightly News: School Districts Expand Classroom Smartphone Restrictions Nationwide",
+          "link": "https://www.nbcnews.com/",
+          "author": "NBC News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Principals report quieter hallways and higher classroom engagement after first semester trials.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "nbc_seed_2",
+          "title": "Consumer Prices Report: Where Everyday Costs Fell—and Where They Kept Rising",
+          "link": "https://www.nbcnews.com/",
+          "author": "NBC News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "A closer look at eggs, airfare, childcare, and home maintenance.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "nbc_seed_3",
+          "title": "NASA Outlines Revised Timeline for Next Crewed Lunar Flyby Mission",
+          "link": "https://www.nbcnews.com/",
+          "author": "NBC News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Engineers complete heat-shield testing ahead of final launch window review.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "usatoday": {
+      "id": "usatoday",
+      "name": "USA Today",
+      "homepage": "https://www.usatoday.com/",
+      "rss": "https://rssfeeds.usatoday.com/usatoday-NewsTopStories",
+      "viewport": "mobile",
+      "accent": "#009BFF",
+      "masthead_bg": "#009BFF",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "usatoday_seed_1",
+          "title": "5 Things to Know Today: Travel Alerts, Mortgage Trends, and Holiday Shipping Deadlines",
+          "link": "https://www.usatoday.com/",
+          "author": "USA Today",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Everything to catch up on in three minutes before your morning commute.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "usatoday_seed_2",
+          "title": "College Sports Revenue Sharing Enters New Era Across Power Conferences",
+          "link": "https://www.usatoday.com/",
+          "author": "USA Today",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Athletic departments overhaul rosters and media budgets under updated rules.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "usatoday_seed_3",
+          "title": "Top 10 Most Searched Health and Finance Questions of the Year",
+          "link": "https://www.usatoday.com/",
+          "author": "USA Today",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Americans focused heavily on retirement savings, sleep quality, and prescription costs.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "fox": {
+      "id": "fox",
+      "name": "Fox News",
+      "homepage": "https://www.foxnews.com/",
+      "rss": "https://moxie.foxnews.com/google-publisher/latest.xml",
+      "viewport": "desktop",
+      "accent": "#003366",
+      "masthead_bg": "#003366",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "fox_seed_1",
+          "title": "Border Security, Energy Permitting, and Tax Extensions Dominate Early Capitol Hill Agenda",
+          "link": "https://www.foxnews.com/",
+          "author": "Fox News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Lawmakers prepare high-stakes committee votes as the new legislative calendar approaches.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "fox_seed_2",
+          "title": "Small Business Optimism Index Moves Higher Amid Regulatory Deregulation Hopes",
+          "link": "https://www.foxnews.com/",
+          "author": "Fox News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Main Street owners still cite labor costs and borrowing rates as top headwinds.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "fox_seed_3",
+          "title": "Suburban Homeowners Confront Rising Property Tax Assessments Across Key Counties",
+          "link": "https://www.foxnews.com/",
+          "author": "Fox News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Local officials defend school funding formulas as taxpayers demand relief.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "cnn": {
+      "id": "cnn",
+      "name": "CNN",
+      "homepage": "https://www.cnn.com/",
+      "rss": "http://rss.cnn.com/rss/cnn_topstories.rss",
+      "viewport": "desktop",
+      "accent": "#CC0000",
+      "masthead_bg": "#CC0000",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "cnn_seed_1",
+          "title": "Live Updates: Global Diplomats Convene for Year-End Security and Trade Talks",
+          "link": "https://www.cnn.com/",
+          "author": "CNN",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Envoys seek de-escalation frameworks while supply-chain tariffs remain under review.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "cnn_seed_2",
+          "title": "Why Americans Are Holding Onto Their Cars Longer Than Ever Before",
+          "link": "https://www.cnn.com/",
+          "author": "CNN",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Average vehicle age hits a new high as monthly financing payments top $700.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "cnn_seed_3",
+          "title": "Analysis: How Streaming Bundles Quietly Rebuilt the Old Cable Package",
+          "link": "https://www.cnn.com/",
+          "author": "CNN",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Subscribers weigh ad-supported tiers as monthly entertainment bills creep upward.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "huffpost": {
+      "id": "huffpost",
+      "name": "HuffPost",
+      "homepage": "https://www.huffpost.com/",
+      "rss": "https://www.huffpost.com/section/front-page/feed",
+      "viewport": "mobile",
+      "accent": "#0DBE98",
+      "masthead_bg": "#0F1715",
+      "masthead_fg": "#0DBE98",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "huffpost_seed_1",
+          "title": "Workers Are Pushing Back Against Quiet Return-to-Office Tracking Software",
+          "link": "https://www.huffpost.com/",
+          "author": "HuffPost",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Employees describe badge-swipe dashboards and rising demand for hybrid protections.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "huffpost_seed_2",
+          "title": "Why Renter Protection Bills Are Becoming a Flashpoint in State Legislatures",
+          "link": "https://www.huffpost.com/",
+          "author": "HuffPost",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Housing advocates and landlords clash over junk fees and lease renewal caps.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "huffpost_seed_3",
+          "title": "The Hidden Burnout Behind 'Always-On' Parent Group Chats and School Portals",
+          "link": "https://www.huffpost.com/",
+          "author": "HuffPost",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Families talk about managing five apps just to keep up with elementary school schedules.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "cnbc": {
+      "id": "cnbc",
+      "name": "CNBC",
+      "homepage": "https://www.cnbc.com/",
+      "rss": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+      "viewport": "desktop",
+      "accent": "#005594",
+      "masthead_bg": "#082442",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "cnbc_seed_1",
+          "title": "S&P 500 Consolidates Near Record Territory as Investors Rotate Into Industrials and Power",
+          "link": "https://www.cnbc.com/",
+          "author": "CNBC",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Portfolio managers debate earnings breadth heading into Q1 reporting season.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "cnbc_seed_2",
+          "title": "401(k) Contribution Limits and Catch-Up Rules: What Savers Should Adjust Before January",
+          "link": "https://www.cnbc.com/",
+          "author": "CNBC",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Financial planners highlight key tax-advantaged thresholds for salaried households.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "cnbc_seed_3",
+          "title": "Chipmakers and Cloud Providers Outline 2027 AI Capital Expenditure Plans",
+          "link": "https://www.cnbc.com/",
+          "author": "CNBC",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Wall Street watches closely for enterprise software monetization signals.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "npr": {
+      "id": "npr",
+      "name": "NPR",
+      "homepage": "https://www.npr.org/",
+      "rss": "https://feeds.npr.org/1001/rss.xml",
+      "viewport": "desktop",
+      "accent": "#D62021",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#111111",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "npr_seed_1",
+          "title": "How Rural Libraries Became Essential Digital Hubs for Telehealth and Job Hunting",
+          "link": "https://www.npr.org/",
+          "author": "NPR",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Public institutions fill broadband gaps across counties where commercial providers stall.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "npr_seed_2",
+          "title": "A Closer Look at Why Childcare Costs Consume a Growing Share of Median Paychecks",
+          "link": "https://www.npr.org/",
+          "author": "NPR",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Economists trace staffing shortages and licensing economics across 30 states.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "npr_seed_3",
+          "title": "Music & Culture: The Best Independent Albums and Essays That Defined the Year",
+          "link": "https://www.npr.org/",
+          "author": "NPR",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Critics pick the works that cut through algorithmic listening.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "vox": {
+      "id": "vox",
+      "name": "Vox",
+      "homepage": "https://www.vox.com/",
+      "rss": "https://www.vox.com/rss/index.xml",
+      "viewport": "tablet",
+      "accent": "#FFF200",
+      "masthead_bg": "#FFF200",
+      "masthead_fg": "#111111",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "vox_seed_1",
+          "title": "The Real Reason Building Anything in American Cities Takes Twice as Long",
+          "link": "https://www.vox.com/",
+          "author": "Vox",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Permitting bottlenecks, zoning rules, and environmental review explained clearly.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "vox_seed_2",
+          "title": "Why Everyone Feels Time-Poor Even When Working Fewer Hours Than a Century Ago",
+          "link": "https://www.vox.com/",
+          "author": "Vox",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Sociologists break down leisure fragmentation and the rise of intensive parenting.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "vox_seed_3",
+          "title": "AI Search Is Changing How the Open Web Makes Money—What Comes Next?",
+          "link": "https://www.vox.com/",
+          "author": "Vox",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Publishers experiment with licensing deals, memberships, and direct reader hubs.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "wapo": {
+      "id": "wapo",
+      "name": "The Washington Post",
+      "homepage": "https://www.washingtonpost.com/",
+      "rss": "https://feeds.washingtonpost.com/rss/national",
+      "viewport": "desktop",
+      "accent": "#111111",
+      "masthead_bg": "#F9F8F4",
+      "masthead_fg": "#111111",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "wapo_seed_1",
+          "title": "Federal Agencies Prepare Sweeping Overhaul of Procurement and AI Governance Rules",
+          "link": "https://www.washingtonpost.com/",
+          "author": "The Washington Post",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Cabinet officials weigh faster software adoption against cybersecurity standards.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "wapo_seed_2",
+          "title": "Inside the Changing Politics of America's Fastest-Growing Sun Belt Suburbs",
+          "link": "https://www.washingtonpost.com/",
+          "author": "The Washington Post",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Demographic shifts reshape housing policy, transit votes, and school board races.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "wapo_seed_3",
+          "title": "Climate Desk: Insurance Markets Redraw Risk Maps From Coastal Florida to Inland West",
+          "link": "https://www.washingtonpost.com/",
+          "author": "The Washington Post",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Homeowners face steeper premiums as actuaries price multi-year storm models.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "axios": {
+      "id": "axios",
+      "name": "Axios",
+      "homepage": "https://www.axios.com/",
+      "rss": "https://api.axios.com/feed/",
+      "viewport": "tablet",
+      "accent": "#3366FF",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#111111",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "axios_seed_1",
+          "title": "1 Big Thing: Enterprise AI Moves From Pilot Demos to Line-Item Budget Scrutiny",
+          "link": "https://www.axios.com/",
+          "author": "Axios",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Why it matters: CFOs now demand measurable productivity gains before renewing contracts.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "axios_seed_2",
+          "title": "Macro: Why Treasury Yields Are Dictating Corporate M&A Timelines",
+          "link": "https://www.axios.com/",
+          "author": "Axios",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Dealmaking rebounds selectively in healthcare, grid infrastructure, and defense tech.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "axios_seed_3",
+          "title": "Work: The Quiet Rise of Four-Day Core-Office Schedules at Mid-Sized Tech Firms",
+          "link": "https://www.axios.com/",
+          "author": "Axios",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Companies test Tuesday-through-Thursday anchors to retain senior engineers.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "verge": {
+      "id": "verge",
+      "name": "The Verge",
+      "homepage": "https://www.theverge.com/",
+      "rss": "https://www.theverge.com/rss/index.xml",
+      "viewport": "tablet",
+      "accent": "#E5127D",
+      "masthead_bg": "#131315",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "verge_seed_1",
+          "title": "The Next Generation of Compact Laptops Prioritizes All-Day Battery Over Raw Benchmarks",
+          "link": "https://www.theverge.com/",
+          "author": "The Verge",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Silicon efficiency gains finally eliminate loud fans in everyday ultrabooks.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "verge_seed_2",
+          "title": "Why Open Protocols Are Making a Quiet Comeback Against Closed Social Platforms",
+          "link": "https://www.theverge.com/",
+          "author": "The Verge",
+          "published": "Run Action for Live Feed",
+          "excerpt": "RSS, newsletters, and portable feeds gain traction among fatigued power users.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "verge_seed_3",
+          "title": "Hands-On With New Smart-Home Matter Controllers That Actually Work Locally",
+          "link": "https://www.theverge.com/",
+          "author": "The Verge",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Local-first automation cuts cloud latency and subscription lock-in.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "wired": {
+      "id": "wired",
+      "name": "WIRED",
+      "homepage": "https://www.wired.com/",
+      "rss": "https://www.wired.com/feed/rss",
+      "viewport": "tablet",
+      "accent": "#000000",
+      "masthead_bg": "#121212",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "wired_seed_1",
+          "title": "Inside the Underground Grid Expansion Powering Next-Generation Compute Clusters",
+          "link": "https://www.wired.com/",
+          "author": "WIRED",
+          "published": "Run Action for Live Feed",
+          "excerpt": "How utility engineers are racing to build substations faster than data centers.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "wired_seed_2",
+          "title": "The Return of Analog Friction: Why Designers Are Putting Physical Knobs Back on Tech",
+          "link": "https://www.wired.com/",
+          "author": "WIRED",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Tactile interfaces offer cognitive calm in an era of glass touchscreens.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "wired_seed_3",
+          "title": "Synthetic Media Meets Forensics: The New Arms Race in Photo Verification",
+          "link": "https://www.wired.com/",
+          "author": "WIRED",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Newsrooms deploy cryptographic provenance standards from camera shutter to page.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "nyt": {
+      "id": "nyt",
+      "name": "The New York Times",
+      "homepage": "https://www.nytimes.com/",
+      "rss": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+      "viewport": "desktop",
+      "accent": "#111111",
+      "masthead_bg": "#FAF9F5",
+      "masthead_fg": "#121212",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "nyt_seed_1",
+          "title": "Central Banks Weigh Slower Rate Path as Services Inflation Proves Sticky",
+          "link": "https://www.nytimes.com/",
+          "author": "The New York Times",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Policymakers in Washington and Frankfurt signal patience amid resilient labor markets.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "nyt_seed_2",
+          "title": "Inside the Quiet Revival of Independent Print Journals in New York and London",
+          "link": "https://www.nytimes.com/",
+          "author": "The New York Times",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Fatigued by algorithmic feeds, readers subscribe to quarterly essays and book reviews.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "nyt_seed_3",
+          "title": "Cities Rethink Downtown Zoning as Hybrid Work Becomes Permanent",
+          "link": "https://www.nytimes.com/",
+          "author": "The New York Times",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Planners convert mid-century office towers into mixed-use residential neighborhoods.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "wsj": {
+      "id": "wsj",
+      "name": "The Wall Street Journal",
+      "homepage": "https://www.wsj.com/",
+      "rss": "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
+      "viewport": "desktop",
+      "accent": "#0274B6",
+      "masthead_bg": "#FBFBF9",
+      "masthead_fg": "#111111",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "wsj_seed_1",
+          "title": "Private Credit Funds Compete Directly With Wall Street Banks on Jumbo Buyouts",
+          "link": "https://www.wsj.com/",
+          "author": "The Wall Street Journal",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Direct lenders expand into investment-grade infrastructure and asset-backed deals.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "wsj_seed_2",
+          "title": "Corporate Boards Reassess Global Supply Chains Under New Tariff Scenarios",
+          "link": "https://www.wsj.com/",
+          "author": "The Wall Street Journal",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Manufacturers accelerate dual-sourcing across Mexico, Southeast Asia, and India.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "wsj_seed_3",
+          "title": "Commercial Real Estate Lenders Work Through Refinancing Wave in Gateway Cities",
+          "link": "https://www.wsj.com/",
+          "author": "The Wall Street Journal",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Distressed office assets trade at steep discounts while logistics parks stay firm.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "bloomberg": {
+      "id": "bloomberg",
+      "name": "Bloomberg",
+      "homepage": "https://www.bloomberg.com/",
+      "rss": "https://feeds.bloomberg.com/markets/news.rss",
+      "viewport": "tablet",
+      "accent": "#111111",
+      "masthead_bg": "#FFFFFF",
+      "masthead_fg": "#111111",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "bloomberg_seed_1",
+          "title": "Global Bond Traders Price Higher-for-Longer Neutral Rates Across G10 Economies",
+          "link": "https://www.bloomberg.com/",
+          "author": "Bloomberg",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Fiscal deficits and energy transition spending keep long-end yields anchored.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "bloomberg_seed_2",
+          "title": "Sovereign Wealth Funds Expand Direct Stakes in Semiconductor and Power Assets",
+          "link": "https://www.bloomberg.com/",
+          "author": "Bloomberg",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Gulf and Asian allocators co-invest alongside Western infrastructure managers.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "bloomberg_seed_3",
+          "title": "Inside Big Tech's Shift From Training Megaclusters to Low-Latency Edge Inference",
+          "link": "https://www.bloomberg.com/",
+          "author": "Bloomberg",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Hardware budgets rebalance toward custom silicon and regional fiber links.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "stratechery": {
+      "id": "stratechery",
+      "name": "Stratechery",
+      "homepage": "https://stratechery.com/",
+      "rss": "https://stratechery.com/feed/",
+      "viewport": "tablet",
+      "accent": "#1A5D1A",
+      "masthead_bg": "#FCFCFA",
+      "masthead_fg": "#1A1A1A",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "stratechery_seed_1",
+          "title": "Aggregation Theory in the Age of AI Agents and Zero-Click Interfaces",
+          "link": "https://stratechery.com/",
+          "author": "Stratechery",
+          "published": "Run Action for Live Feed",
+          "excerpt": "When discovery shifts from ten blue links to synthesized answers, where does value accrue?",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "stratechery_seed_2",
+          "title": "Cloud Margins, Custom Silicon, and the New Vertical Integration of Compute",
+          "link": "https://stratechery.com/",
+          "author": "Stratechery",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Analyzing capital intensity across hyperscalers and frontier model labs.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "stratechery_seed_3",
+          "title": "Why Direct Media Bundles Still Outperform Ad-Supported Scale on the Open Web",
+          "link": "https://stratechery.com/",
+          "author": "Stratechery",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Subscription retention economics for independent publications and niche analysts.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "atlantic": {
+      "id": "atlantic",
+      "name": "The Atlantic",
+      "homepage": "https://www.theatlantic.com/",
+      "rss": "https://www.theatlantic.com/feed/all/",
+      "viewport": "tablet",
+      "accent": "#9E1B24",
+      "masthead_bg": "#8C1A22",
+      "masthead_fg": "#FAF6F0",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "atlantic_seed_1",
+          "title": "The New Geography of Cultural Capital in America",
+          "link": "https://www.theatlantic.com/",
+          "author": "The Atlantic",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Status is no longer signaled merely by possessions, but by what one chooses to read and filter out.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "atlantic_seed_2",
+          "title": "How the Smartphone Rewired Adolescent Social Life—and How Schools Are Responding",
+          "link": "https://www.theatlantic.com/",
+          "author": "The Atlantic",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Longitudinal evidence from districts testing bell-to-bell device policies.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "atlantic_seed_3",
+          "title": "What Happens When Software Stops Asking for Subscriptions",
+          "link": "https://www.theatlantic.com/",
+          "author": "The Atlantic",
+          "published": "Run Action for Live Feed",
+          "excerpt": "A quiet movement toward single-purpose personal tools challenges SaaS orthodoxy.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "ft": {
+      "id": "ft",
+      "name": "Financial Times",
+      "homepage": "https://www.ft.com/",
+      "rss": "https://www.ft.com/rss/home",
+      "viewport": "desktop",
+      "accent": "#990F3D",
+      "masthead_bg": "#FFF1E5",
+      "masthead_fg": "#33302E",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "ft_seed_1",
+          "title": "Sovereign Wealth Funds Pivot Toward Grid Infrastructure and Private Credit",
+          "link": "https://www.ft.com/",
+          "author": "Financial Times",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Institutional allocators seek long-duration real yields as power demand reshapes global capex.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "ft_seed_2",
+          "title": "European Luxury Houses Face a More Discerning Global Consumer",
+          "link": "https://www.ft.com/",
+          "author": "Financial Times",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Heritage groups pivot from logo-heavy leather goods toward discreet craftsmanship and hospitality.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "ft_seed_3",
+          "title": "Japan's Corporate Governance Overhaul Draws Sustained Foreign Institutional Inflows",
+          "link": "https://www.ft.com/",
+          "author": "Financial Times",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Unwinding cross-shareholdings continues to re-rate Tokyo equities.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "newyorker": {
+      "id": "newyorker",
+      "name": "The New Yorker",
+      "homepage": "https://www.newyorker.com/",
+      "rss": "https://www.newyorker.com/feed/everything",
+      "viewport": "tablet",
+      "accent": "#1C2630",
+      "masthead_bg": "#1A222B",
+      "masthead_fg": "#F5F1E8",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "newyorker_seed_1",
+          "title": "The Architecture of Attention in an Age of Endless Scroll",
+          "link": "https://www.newyorker.com/",
+          "author": "The New Yorker",
+          "published": "Run Action for Live Feed",
+          "excerpt": "How the physical spaces in which we read quietly dictate what we are capable of thinking.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "newyorker_seed_2",
+          "title": "Notes on Listening: Why Background Sound Became a Modern Shelter",
+          "link": "https://www.newyorker.com/",
+          "author": "The New Yorker",
+          "published": "Run Action for Live Feed",
+          "excerpt": "From noise-cancelling headphones to curated ambient soundscapes in dense cities.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "newyorker_seed_3",
+          "title": "Letter from London: The Unlikely Persistence of the Literary Magazine",
+          "link": "https://www.newyorker.com/",
+          "author": "The New Yorker",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Editors and small publishers navigate print costs, patronage, and reader loyalty.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "larb": {
+      "id": "larb",
+      "name": "Los Angeles Review of Books",
+      "homepage": "https://lareviewofbooks.org/",
+      "rss": "https://lareviewofbooks.org/feed/",
+      "viewport": "tablet",
+      "accent": "#111111",
+      "masthead_bg": "#F7F5EF",
+      "masthead_fg": "#151515",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "larb_seed_1",
+          "title": "Archive Fever in the Camera Roll: Photography After Scarcity",
+          "link": "https://lareviewofbooks.org/",
+          "author": "Los Angeles Review of Books",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Why thousands of unreviewed smartphone images reveal anxiety over present experience.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "larb_seed_2",
+          "title": "Reading Critical Theory in the Age of Automated Summarization",
+          "link": "https://lareviewofbooks.org/",
+          "author": "Los Angeles Review of Books",
+          "published": "Run Action for Live Feed",
+          "excerpt": "What is lost when dense philosophical prose is flattened into executive bullet points.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "larb_seed_3",
+          "title": "The Media Ecology of Taste: Revisiting Bourdieu in a Platform Economy",
+          "link": "https://lareviewofbooks.org/",
+          "author": "Los Angeles Review of Books",
+          "published": "Run Action for Live Feed",
+          "excerpt": "How algorithms both democratize and re-stratify cultural distinction.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "economist": {
+      "id": "economist",
+      "name": "The Economist",
+      "homepage": "https://www.economist.com/",
+      "rss": "https://www.economist.com/finance-and-economics/rss.xml",
+      "viewport": "desktop",
+      "accent": "#E3120B",
+      "masthead_bg": "#E3120B",
+      "masthead_fg": "#FFFFFF",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "economist_seed_1",
+          "title": "The Return of Industrial Policy and the Remaking of Transatlantic Trade",
+          "link": "https://www.economist.com/",
+          "author": "The Economist",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Governments rediscover subsidies, strategic reserves, and friend-shoring economics.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "economist_seed_2",
+          "title": "Buttonwood: Why Private Markets Are Absorbing the World's Best-Known Companies",
+          "link": "https://www.economist.com/",
+          "author": "The Economist",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Public equity listings shrink as institutional capital stays private longer.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "economist_seed_3",
+          "title": "Demographics and Productivity: How Ageing Economies Bet on Automation",
+          "link": "https://www.economist.com/",
+          "author": "The Economist",
+          "published": "Run Action for Live Feed",
+          "excerpt": "From Tokyo to Frankfurt, capital deepening replaces shrinking workforces.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "foreignaffairs": {
+      "id": "foreignaffairs",
+      "name": "Foreign Affairs",
+      "homepage": "https://www.foreignaffairs.com/",
+      "rss": "https://www.foreignaffairs.com/rss.xml",
+      "viewport": "desktop",
+      "accent": "#991B1E",
+      "masthead_bg": "#FAF8F3",
+      "masthead_fg": "#1B1B19",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "foreignaffairs_seed_1",
+          "title": "The Post-Globalized Energy Order: Grids, Minerals, and Strategic Chokepoints",
+          "link": "https://www.foreignaffairs.com/",
+          "author": "Foreign Affairs",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Control over refining and transmission now rivals traditional oil diplomacy.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "foreignaffairs_seed_2",
+          "title": "Middle Powers in a Multipolar Decade: Hedging Between Washington and Beijing",
+          "link": "https://www.foreignaffairs.com/",
+          "author": "Foreign Affairs",
+          "published": "Run Action for Live Feed",
+          "excerpt": "How regional coalitions negotiate technology standards and trade corridors.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "foreignaffairs_seed_3",
+          "title": "Deterrence and Economic Statecraft: The Limits of Financial Sanctions",
+          "link": "https://www.foreignaffairs.com/",
+          "author": "Foreign Affairs",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Evaluating payment-rail fragmentation and sovereign reserve diversification.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "lrb": {
+      "id": "lrb",
+      "name": "London Review of Books",
+      "homepage": "https://www.lrb.co.uk/",
+      "rss": "https://www.lrb.co.uk/feeds/rss",
+      "viewport": "tablet",
+      "accent": "#111111",
+      "masthead_bg": "#FBF9F4",
+      "masthead_fg": "#161614",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "lrb_seed_1",
+          "title": "On the Persistence of the Footnote and the Craft of Verification",
+          "link": "https://www.lrb.co.uk/",
+          "author": "London Review of Books",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Three new histories of scholarly apparatus, marginalia, and institutional memory.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "lrb_seed_2",
+          "title": "Diary: Notes From the Reading Room of the British Library",
+          "link": "https://www.lrb.co.uk/",
+          "author": "London Review of Books",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Reflections on silence, paper catalogues, and the endurance of slow scholarship.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "lrb_seed_3",
+          "title": "The Financialization of Everything: Reviewing a Decade of Capitalist Critique",
+          "link": "https://www.lrb.co.uk/",
+          "author": "London Review of Books",
+          "published": "Run Action for Live Feed",
+          "excerpt": "How asset-manager capitalism reshaped housing, pensions, and municipal governance.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "artnet": {
+      "id": "artnet",
+      "name": "Artnet News",
+      "homepage": "https://news.artnet.com/",
+      "rss": "https://news.artnet.com/feed",
+      "viewport": "desktop",
+      "accent": "#111111",
+      "masthead_bg": "#F6F5F1",
+      "masthead_fg": "#111111",
+      "type": "article",
+      "capture": "",
+      "items": [
+        {
+          "id": "artnet_seed_1",
+          "title": "Evening Sale Intelligence: Blue-Chip Postwar Abstraction Holds Steady Amid Selective Bidding",
+          "link": "https://news.artnet.com/",
+          "author": "Artnet News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Collectors favor museum-grade provenance and rare estate works over speculative wet paint.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "artnet_seed_2",
+          "title": "Why Major European and Asian Foundations Are Expanding Private Museum Architecture",
+          "link": "https://news.artnet.com/",
+          "author": "Artnet News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Patronage shifts toward permanent collection spaces and scholarly monographs.",
+          "image": "",
+          "audio": ""
+        },
+        {
+          "id": "artnet_seed_3",
+          "title": "Art Market Report: Gallery Consolidations and the Geography of 2027 Art Fairs",
+          "link": "https://news.artnet.com/",
+          "author": "Artnet News",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Dealers recalibrate travel calendars across Basel, London, Hong Kong, and New York.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "aud_npr_now": {
+      "id": "aud_npr_now",
+      "name": "NPR News Now",
+      "homepage": "https://www.npr.org/podcasts/500005/npr-news-now",
+      "rss": "https://feeds.npr.org/500005/podcast.xml",
+      "type": "podcast",
+      "accent": "#D62021",
+      "capture": "",
+      "items": [
+        {
+          "id": "aud_npr_now_seed_1",
+          "title": "NPR News Now: Hourly National & Global Headlines",
+          "link": "https://www.npr.org/podcasts/500005/npr-news-now",
+          "author": "NPR News Now",
+          "published": "Run Action for Live Feed",
+          "excerpt": "The latest five-minute news summary from NPR News. Trigger the GitHub Action for live playable MP3 audio.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "aud_cbs_roundup": {
+      "id": "aud_cbs_roundup",
+      "name": "CBS News World News Roundup",
+      "homepage": "https://www.cbsnews.com/podcasts/",
+      "rss": "https://feeds.megaphone.fm/CBS9066596387",
+      "type": "podcast",
+      "accent": "#0A3A7A",
+      "capture": "",
+      "items": [
+        {
+          "id": "aud_cbs_roundup_seed_1",
+          "title": "CBS News World News Roundup: Morning Edition",
+          "link": "https://www.cbsnews.com/podcasts/",
+          "author": "CBS News World News Roundup",
+          "published": "Run Action for Live Feed",
+          "excerpt": "America's longest-running broadcast news program covering top national and world stories.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "aud_nbc_nightly": {
+      "id": "aud_nbc_nightly",
+      "name": "NBC Nightly News (Audio)",
+      "homepage": "https://www.nbcnews.com/nightly-news",
+      "rss": "https://podcastfeeds.nbcnews.com/HL4TzgYC",
+      "type": "podcast",
+      "accent": "#1F449C",
+      "capture": "",
+      "items": [
+        {
+          "id": "aud_nbc_nightly_seed_1",
+          "title": "NBC Nightly News: Evening Broadcast Audio",
+          "link": "https://www.nbcnews.com/nightly-news",
+          "author": "NBC Nightly News (Audio)",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Full audio edition of the nightly television broadcast covering national policy, weather, and markets.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "aud_upfirst": {
+      "id": "aud_upfirst",
+      "name": "Up First (NPR)",
+      "homepage": "https://www.npr.org/podcasts/510318/up-first",
+      "rss": "https://feeds.npr.org/510318/podcast.xml",
+      "type": "podcast",
+      "accent": "#1D4ED8",
+      "capture": "",
+      "items": [
+        {
+          "id": "aud_upfirst_seed_1",
+          "title": "Up First: Three Stories to Start Your Morning",
+          "link": "https://www.npr.org/podcasts/510318/up-first",
+          "author": "Up First (NPR)",
+          "published": "Run Action for Live Feed",
+          "excerpt": "NPR's 13-minute morning commute briefing on politics, the economy, and global affairs.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "aud_thedaily": {
+      "id": "aud_thedaily",
+      "name": "The Daily (NYT)",
+      "homepage": "https://www.nytimes.com/column/the-daily",
+      "rss": "https://feeds.simplecast.com/54nAGcIl",
+      "type": "podcast",
+      "accent": "#111111",
+      "capture": "",
+      "items": [
+        {
+          "id": "aud_thedaily_seed_1",
+          "title": "The Daily: Deep Narrative Reporting on Today's Biggest Story",
+          "link": "https://www.nytimes.com/column/the-daily",
+          "author": "The Daily (NYT)",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Twenty-five minutes on the forces shaping American politics, culture, and daily life.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "aud_planetmoney": {
+      "id": "aud_planetmoney",
+      "name": "Planet Money (NPR)",
+      "homepage": "https://www.npr.org/sections/money/",
+      "rss": "https://feeds.npr.org/510289/podcast.xml",
+      "type": "podcast",
+      "accent": "#1F5C4A",
+      "capture": "",
+      "items": [
+        {
+          "id": "aud_planetmoney_seed_1",
+          "title": "Planet Money: The Hidden Economics of Everyday Life",
+          "link": "https://www.npr.org/sections/money/",
+          "author": "Planet Money (NPR)",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Clear, narrative economics explaining prices, markets, and policy trade-offs.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "aud_oddlots": {
+      "id": "aud_oddlots",
+      "name": "Odd Lots (Bloomberg)",
+      "homepage": "https://www.bloomberg.com/oddlots",
+      "rss": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss",
+      "type": "podcast",
+      "accent": "#111111",
+      "capture": "",
+      "items": [
+        {
+          "id": "aud_oddlots_seed_1",
+          "title": "Odd Lots: Market Microstructure, Credit, and Global Supply Chains",
+          "link": "https://www.bloomberg.com/oddlots",
+          "author": "Odd Lots (Bloomberg)",
+          "published": "Run Action for Live Feed",
+          "excerpt": "Tracy Alloway and Joe Weisenthal unpack the plumbing of global finance and macroeconomics.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "aud_ezraklein": {
+      "id": "aud_ezraklein",
+      "name": "The Ezra Klein Show",
+      "homepage": "https://www.nytimes.com/column/ezra-klein-podcast",
+      "rss": "https://feeds.simplecast.com/82FI35Px",
+      "type": "podcast",
+      "accent": "#1E293B",
+      "capture": "",
+      "items": [
+        {
+          "id": "aud_ezraklein_seed_1",
+          "title": "The Ezra Klein Show: Long-Form Conversation on Ideas, Policy, and AI",
+          "link": "https://www.nytimes.com/column/ezra-klein-podcast",
+          "author": "The Ezra Klein Show",
+          "published": "Run Action for Live Feed",
+          "excerpt": "An hour-long deep dive into institutions, media ecosystems, and technological change.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    },
+    "aud_ft_briefing": {
+      "id": "aud_ft_briefing",
+      "name": "FT News Briefing",
+      "homepage": "https://www.ft.com/newsbriefing",
+      "rss": "https://rss.acast.com/ftnewsbriefing",
+      "type": "podcast",
+      "accent": "#990F3D",
+      "capture": "",
+      "items": [
+        {
+          "id": "aud_ft_briefing_seed_1",
+          "title": "FT News Briefing: Global Markets and Geopolitics From London",
+          "link": "https://www.ft.com/newsbriefing",
+          "author": "FT News Briefing",
+          "published": "Run Action for Live Feed",
+          "excerpt": "A concise 10-minute morning dispatch from Financial Times correspondents worldwide.",
+          "image": "",
+          "audio": ""
+        }
+      ]
+    }
+  }
+}
