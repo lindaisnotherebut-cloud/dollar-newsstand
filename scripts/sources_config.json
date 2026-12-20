@@ -27,8 +27,8 @@
       "id": "ap",
       "name": "AP News",
       "homepage": "https://apnews.com/",
-      "rss": "https://rsshub.app/apnews/topics/apf-topnews",
-      "fallback_rss": "https://feeds.npr.org/1001/rss.xml",
+      "rss": "https://news.google.com/rss/search?q=site:apnews.com+when:2d&hl=en-US&gl=US&ceid=US:en",
+      "fallback_rss": "https://rsshub.app/apnews/topics/apf-topnews",
       "viewport": "desktop",
       "accent": "#FF322E",
       "masthead_bg": "#FFFFFF",
@@ -99,7 +99,8 @@
       "accent": "#009BFF",
       "masthead_bg": "#009BFF",
       "masthead_fg": "#FFFFFF",
-      "type": "article"
+      "type": "article",
+      "fallback_rss": "https://news.google.com/rss/search?q=site:usatoday.com+when:2d&hl=en-US&gl=US&ceid=US:en"
     },
     "fox": {
       "id": "fox",
@@ -121,7 +122,8 @@
       "accent": "#CC0000",
       "masthead_bg": "#CC0000",
       "masthead_fg": "#FFFFFF",
-      "type": "article"
+      "type": "article",
+      "fallback_rss": "https://news.google.com/rss/search?q=site:cnn.com+when:2d&hl=en-US&gl=US&ceid=US:en"
     },
     "huffpost": {
       "id": "huffpost",
@@ -176,7 +178,8 @@
       "accent": "#111111",
       "masthead_bg": "#F9F8F4",
       "masthead_fg": "#111111",
-      "type": "article"
+      "type": "article",
+      "fallback_rss": "https://news.google.com/rss/search?q=site:washingtonpost.com+when:2d&hl=en-US&gl=US&ceid=US:en"
     },
     "axios": {
       "id": "axios",
@@ -231,7 +234,8 @@
       "accent": "#0274B6",
       "masthead_bg": "#FBFBF9",
       "masthead_fg": "#111111",
-      "type": "article"
+      "type": "article",
+      "fallback_rss": "https://feeds.a.dj.com/rss/RSSWorldNews.xml"
     },
     "bloomberg": {
       "id": "bloomberg",
@@ -242,7 +246,8 @@
       "accent": "#111111",
       "masthead_bg": "#FFFFFF",
       "masthead_fg": "#111111",
-      "type": "article"
+      "type": "article",
+      "fallback_rss": "https://feeds.bloomberg.com/technology/news.rss"
     },
     "stratechery": {
       "id": "stratechery",
@@ -275,7 +280,8 @@
       "accent": "#990F3D",
       "masthead_bg": "#FFF1E5",
       "masthead_fg": "#33302E",
-      "type": "article"
+      "type": "article",
+      "fallback_rss": "https://www.ft.com/world?format=rss"
     },
     "newyorker": {
       "id": "newyorker",
@@ -308,7 +314,8 @@
       "accent": "#E3120B",
       "masthead_bg": "#E3120B",
       "masthead_fg": "#FFFFFF",
-      "type": "article"
+      "type": "article",
+      "fallback_rss": "https://www.economist.com/international/rss.xml"
     },
     "foreignaffairs": {
       "id": "foreignaffairs",
@@ -319,7 +326,8 @@
       "accent": "#991B1E",
       "masthead_bg": "#FAF8F3",
       "masthead_fg": "#1B1B19",
-      "type": "article"
+      "type": "article",
+      "fallback_rss": "https://news.google.com/rss/search?q=site:foreignaffairs.com&hl=en-US&gl=US&ceid=US:en"
     },
     "lrb": {
       "id": "lrb",

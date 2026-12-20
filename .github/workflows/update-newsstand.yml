@@ -1,6 +1,9 @@
 name: Update DollarNewsstand Snapshot
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     # Daily at 13:00 UTC (08:00 US Eastern / 21:00 Beijing)
     - cron: "0 13 * * *"
@@ -33,7 +36,7 @@ jobs:
           pip install -r requirements.txt
           playwright install chromium --with-deps
 
-      - name: Capture live screenshots & fetch 9-tier RSS feeds
+      - name: Fetch 9-tier RSS feeds & cache real news hero images
         run: python scripts/build_snapshot.py
 
       - name: Deploy clean single-commit snapshot to gh-pages
@@ -48,6 +51,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "chore: daily DollarNewsstand snapshot $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git commit -m "chore: DollarNewsstand snapshot $(date -u +'%Y-%m-%d %H:%M UTC')"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin gh-pages
